@@ -76,8 +76,26 @@ def main():
             dialog('#remove',False);count(1);dialog('#remove',True);count(0);imp(backup);expect(page.locator('#conflict')).to_be_visible();page.locator('#keepNew').click();count(1);ok('Delete selected only; restore backup offline')
             imp(write(sample(qty='7.25'),'replace.json'));expect(page.locator('#conflict')).to_be_visible();dialog('#replaceOld',True);count(0);expect(page.locator('.product').first).to_contain_text('7,25 unidades');ok('Explicit replacement resets marks')
             # Simulated transaction failure, real IndexedDB previously used by all tests.
-            page.evaluate("window.__oldTransaction=IDBDatabase.prototype.transaction;IDBDatabase.prototype.transaction=function(stores,mode){if(mode==='readwrite')throw Error('Storage write blocked');return window.__oldTransaction.call(this,stores,mode);}")
-            mark(0);expect(page.locator('#error')).to_be_visible();count(0);page.evaluate('IDBDatabase.prototype.transaction=window.__oldTransaction');ok('Storage failure does not display saved mark')
+            page.evaluate("""() => {
+                window.__oldTransaction = IDBDatabase.prototype.transaction;
+                IDBDatabase.prototype.transaction = function(stores, mode, ...options) {
+                    if (mode === 'readwrite') throw Error('Storage write blocked');
+                    return window.__oldTransaction.call(this, stores, mode, ...options);
+                };
+            }""")
+            try:
+                mark(0)
+                expect(page.locator('#error')).to_contain_text('No hemos podido guardar o recuperar los cambios.')
+                count(0)
+                expect(page.locator('.product').first.locator('input')).not_to_be_checked()
+                expect(page.locator('.product').first.locator('input')).to_be_enabled()
+            finally:
+                page.evaluate("""() => {
+                    IDBDatabase.prototype.transaction = window.__oldTransaction;
+                    delete window.__oldTransaction;
+                }""")
+            mark(0);count(1);mark(0);count(0)
+            ok('Storage failure does not display saved mark; restored writes work')
             imp(write(sample(start=date(2027,1,1),empty=True),'empty.json'));count(0,0);expect(page.locator('#noRows')).to_have_text('No necesitamos comprar nada.');ok('Empty list without divide by zero')
             print(f'{len(results)} browser checks passed ({args.browser}, desktop; not iOS).',flush=True)
         finally:
