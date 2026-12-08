@@ -1,0 +1,4 @@
+HEMOS COMIDO v0.1 — BLOCK 04D — BUILD 01
+Base: BLOCK 04C BUILD 01 STABLE, validado por el usuario en Windows.
+Alcance: HEMOS ENVIADO AL MÓVIL. Exportación read-only del resultado real de compra; una sesión QR compartida; descarga local de JSON; PWA HTTPS independiente con IndexedDB, Service Worker y recursos estáticos. No migración SQLite. Windows no recibe marcas móviles. No se adelanta BLOCK 05.
+La PWA se entrega en un ZIP independiente y requiere publicación inicial por el usuario. No se declara STABLE antes de validar Windows e iPhone en modo avión.
