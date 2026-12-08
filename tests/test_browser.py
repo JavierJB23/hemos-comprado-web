@@ -94,8 +94,8 @@ def main():
             page.evaluate("async()=>{const reg=await navigator.serviceWorker.getRegistration();const name=(await caches.keys()).find(x=>x.startsWith('hc-shopping-'+reg.scope+'-'));const c=await caches.open(name);await c.add(new URL('icon-180.png',location.href));window.dispatchEvent(new Event('pageshow'));}")
             ready();ok('Missing cache resource prevents false offline success')
             # New cache generation: the old page continues working until it closes.
-            sw=site/'sw.js';sw.write_text(sw.read_text().replace("VERSION='04d-fix01'","VERSION='04d-fix01-next'"));page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page, "async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=20000);count(1);ctx.close();ctx=None
-            launch();wait_until(page, "async()=>{const reg=await navigator.serviceWorker.getRegistration();return !!navigator.serviceWorker.controller&&(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01-next')&&!(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01');}",timeout=20000);ready();choose_original();ok('Static update replaces cache without losing lists or marks')
+            sw=site/'sw.js';sw.write_text(sw.read_text().replace("VERSION='04d-fix01-qr2'","VERSION='04d-fix01-qr2-next'"));page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page, "async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=20000);count(1);ctx.close();ctx=None
+            launch();wait_until(page, "async()=>{const reg=await navigator.serviceWorker.getRegistration();return !!navigator.serviceWorker.controller&&(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01-qr2-next')&&!(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01-qr2');}",timeout=20000);ready();choose_original();ok('Static update replaces cache without losing lists or marks')
             # No network or running origin, and the browser process is actually closed.
             ctx.close();ctx=None;stop();launch(True);ready();choose_original();ok('Offline cold launch after full browser close and origin shutdown')
             mark(1);count(2);mark(0);count(1);page.locator('#hidePurchased').check();expect(page.locator('.product')).to_have_count(2);ok('Offline mark, unmark and hide')
@@ -160,6 +160,17 @@ def main():
             count(0,30);wait_until(page, "() => window.__cameraTracks.every(t=>t.readyState==='ended')");page.evaluate('() => clearInterval(window.__paint)');ok('Real sequence out of order, complete only, offline')
             page.go_back();home(6);page.locator('.choice').first.click();count(0,30);page.locator('#openLists').click();home(6);ok('Browser back and in-app navigation')
             page.locator('.listOptions').first.click();dialog('.deleteAction >> nth=0',True);home(5);ok('Accessible delete confirms and removes only selected list')
+            # HCQ2: all three real static codes, including compatibility with the earlier HCQ1 IDs.
+            singles=json.loads((fixtures/'single_qr_cases.json').read_text())
+            for i,c in enumerate(singles):
+                b64=base64.b64encode((fixtures/c['filename']).read_bytes()).decode()
+                page.evaluate("""async data=>{clearInterval(window.__paint);window.__bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(data),x=>x.charCodeAt(0))],{type:'image/png'}));const canvas=window.__cameraCanvas;canvas.width=window.__bitmap.width;canvas.height=window.__bitmap.height;window.__cameraContext.imageSmoothingEnabled=false;window.__cameraContext.drawImage(window.__bitmap,0,0);window.__paint=setInterval(()=>window.__cameraContext.drawImage(window.__bitmap,0,0),100);}""",b64)
+                page.locator('#importButton').click();expect(page.locator('#shopping')).to_be_visible(timeout=30000)
+                count(1 if i==0 else 0,len(c['payload']['items']))
+                assert page.evaluate('() => active.payload')==c['payload']
+                wait_until(page,"() => window.__cameraTracks.every(t=>t.readyState==='ended')")
+                page.evaluate('() => clearInterval(window.__paint)');ok('HCQ2 real jsQR static code '+c['label']+' exact payload and offline')
+                page.locator('#openLists').click();home(5+i)
             print(f'{len(results)} browser checks passed ({args.browser}, desktop; not iOS).',flush=True)
         finally:
             if ctx:ctx.close()

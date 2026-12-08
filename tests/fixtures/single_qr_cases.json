@@ -1,0 +1,994 @@
+[
+  {
+    "label": "PEQUENA",
+    "payload": {
+      "schema_version": 1,
+      "plan_id": "e888b6eae137b342300bad837f0308d1cd6208d73cacbcd3a988ac9732134dcf",
+      "period_type": "weekly",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-07",
+      "items": [
+        {
+          "item_id": "d3cfa81d9e45e19241644343546535d899c71c17207d983b78f749701a1f4ea1",
+          "name": "Huevos",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "f3e531039ad7e1c8bef6ec66ca764c7a314b6b6963ba93c78581f8a2e157c816",
+          "name": "Pechuga de pollo",
+          "quantity": "751.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ed1c6a3162528483aad0999942225c79d3c808bf2ef13d6e1ceeb534d3472cea",
+          "name": "Calabacín",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "e2e8dcfde778dde25f26c8f0b7e55ccf4aecf0fbe4f6f0cdc7712b1689da73fa",
+          "name": "Curry",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        }
+      ],
+      "list_id": "da5bd304040951ab9d2c6acac4b799a433e9e49861213655462698ed4f96f11a",
+      "created_at": "2026-12-08T12:00:00+00:00"
+    },
+    "code": "HCQ2:LRV929KFP/R8BHVE%VW6NQSDO39IIBN*A*EHU 7IW65:P8WPK:3N010000002H0%$F9B6IUO*S1OJ9E.MC54RKMLYEULIHM8ITO8$8AILCIOEOI9X8U/QD+U5.K%74FC1954Z2FX5IY1DDVGJNB0IEPL4%30J+H.G0PLOJX19FEYD8Y:8D1IBDI484$2E+NG3%9$JO.4T3%S-BSD8GL2CIAL9SB6VN*ND:*MV.5V2KI:QUSVZOAW%JK.8A3IUVA1K6XI4.XUKEHX$G8+HEOIM0KV4Q72V ZBAR3/4C GI9C9E6L5BT+P9AFE.9D/T3FKB.$GROPSIHJ-7P1T0-E.9UTSBN0T 5O1NBIKTQ5WJB3H U:E7000",
+    "chars": 377,
+    "modules": 65,
+    "filename": "pequena_unico.png"
+  },
+  {
+    "label": "SEMANAL",
+    "payload": {
+      "schema_version": 1,
+      "plan_id": "099a6ddcb025555e17cf523dae92f21e8c82276355fbc641cb5d2d1ff2ee117e",
+      "period_type": "weekly",
+      "start_date": "2027-01-08",
+      "end_date": "2027-01-14",
+      "items": [
+        {
+          "item_id": "d3cfa81d9e45e19241644343546535d899c71c17207d983b78f749701a1f4ea1",
+          "name": "Huevos",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "f3e531039ad7e1c8bef6ec66ca764c7a314b6b6963ba93c78581f8a2e157c816",
+          "name": "Pechuga de pollo",
+          "quantity": "751.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ed1c6a3162528483aad0999942225c79d3c808bf2ef13d6e1ceeb534d3472cea",
+          "name": "Calabacín",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "e2e8dcfde778dde25f26c8f0b7e55ccf4aecf0fbe4f6f0cdc7712b1689da73fa",
+          "name": "Curry",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        },
+        {
+          "item_id": "50e1c5f341f8002c4bc2ffb7faecd0b36a827e8579a16e8bec0951cab98c0e4e",
+          "name": "Pimiento rojo",
+          "quantity": "754.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "869dbc6557797c6b5568598a85fa2d94f55764c1d46a1b61363ab98afa1c4381",
+          "name": "Berenjena",
+          "quantity": "755.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0cc1bb2e17a9fc1ed95150e49313def36eed6e90c568b193336750b0c81ebe40",
+          "name": "Ñame",
+          "quantity": "756.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f0ce965a69377eb84400e0ce0cfaaa271c9fb02380d0670c399f99bcf4be1ed6",
+          "name": "Merluza",
+          "quantity": "757.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "69173741f1a3e9bc6234a21af60a9dddaf717c1e5e97af7635aad43e2fe87708",
+          "name": "Garbanzos",
+          "quantity": "758.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "add55474a12542ae1c550ffd92563c014710c07f05cd34810465c4a5d028317a",
+          "name": "Tomate cherry",
+          "quantity": "759.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "a3502b704589aaf02aabe95309ca2cbed87611f1900454d54284ca4fd9fd92d8",
+          "name": "Aceite de oliva",
+          "quantity": "760.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2be4a5cfe3517a405994439412a39091136c27488f04564cee50d48f36e8f329",
+          "name": "Sal yodada",
+          "quantity": "761.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "407fe528802d4a8b396321f97f755d9c77e58ce101423e9b762fbc178316c0b4",
+          "name": "Cebolla",
+          "quantity": "762.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4541101d170052b673d3a4887f72e472fb866c0c77dc819940232197450d9f6c",
+          "name": "Pasta integral",
+          "quantity": "763.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "d28cf516aaf33eda8ee20ce9afad73c2178a43aad13de71bdc11ec7f86244f0e",
+          "name": "Lentejas",
+          "quantity": "764.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "6a028bb6c88710b10fff89767ed3e1aa831ffd7aa03a03cb8952c10a759a3566",
+          "name": "Salmón",
+          "quantity": "765.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "adafe77441995b619c1018701ac950e2f7be9ff195c43148d74596e4f858df5f",
+          "name": "Ajo",
+          "quantity": "766.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2631f133fced04d8595cc5a1ca731fd76c22201dcae5aa2c6ebaba8ea0a92331",
+          "name": "Yogur natural",
+          "quantity": "767.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "36e01bf77d284b6840eacff5a19c3c188a591ccd4216281091e72c1e657d7815",
+          "name": "Patata",
+          "quantity": "768.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "333c743db324c13a4c41816eaa442ef1323a480ec4541967e78e2473121479fd",
+          "name": "Zanahoria",
+          "quantity": "769.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e5625e3a086687d18902d383aed6429f6a1a2eb152c5e55402fd2a52b0c1fefb",
+          "name": "Espárragos verdes",
+          "quantity": "770.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ba94442fda94fd021d81e59869b658c8a8d44f3512f02a06094a060549cfc9d9",
+          "name": "Queso",
+          "quantity": "771.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e4d62eb4ba246e5c998fb6a6e3ef646912a96497f20ce68ec7b18c92e4eb453d",
+          "name": "Pan",
+          "quantity": "772.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f4fd906b39d01e6375102ec7fd6ec5a1b1bfa2f81a4a8f582370313e94918f11",
+          "name": "Edamame",
+          "quantity": "773.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "336112760274e6177a283d22ef88ab0f15b69c52cf63cbbb7f190976b16089ea",
+          "name": "Arroz",
+          "quantity": "774.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "31ec59aff4ee2b2a20ef5f3738296312ee861f40e20d4c5f71ebdf007bb02db6",
+          "name": "Manzana",
+          "quantity": "775.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "6cbc19d8510c69c9c232dcb8d715a14b9e0ef1641fe82b6f705c08e8be59927d",
+          "name": "Brócoli",
+          "quantity": "776.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0457da77d99c7b9f6ba4a43b819ff99712ac3575e22ad1bd06b1ec05a73aad24",
+          "name": "Atún",
+          "quantity": "777.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "360839b81ec2e833fcfb5f8ce8d35c5cf685d1887ea37f560b6c4b5678fe280c",
+          "name": "Boniato",
+          "quantity": "778.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "bdb5174628b622f57b5857693fb68ca8b92631f7ce8bcd8b03f6eea431586afe",
+          "name": "Orégano",
+          "quantity": "779.25",
+          "unit": "g",
+          "detail": null
+        }
+      ],
+      "list_id": "3163f10cfa12da52f9388173682e7c28745d6383986327642b603e7c4a706cd7",
+      "created_at": "2026-12-08T12:00:00+00:00"
+    },
+    "code": "HCQ2:$O5FMP-X06JUWF7IH2D+LNF2WBD5976H7D4Q%RCXM823SCVLK:3N010000002H0H*FH:PJVQ*32C1CLRPY-ET4A%GND6RX-AU7CK92THGS4H3G60OA$TFW$4E1SVES567EISY17KEFU%VTPRVADIHLFUF7Y9Y6V76ENXD9*ORQLMD4ENTUQ4:CBRBJC698CL+GQHSBMDLJ%4G$BQNV-YI2$L0F2LU1GG8%G9KMTTMKS1SE EBI0Q0Q%R6.Q7HBHGT39MA+0E0/9*WT+TEN3B-X9DXR3LBO*CCE3A*EG/UH68YQE0U3J0M.VEGDCR:D*6HQWR 0KCMSY:6/6UI$0ENHJTF0+E-*GWP2544QALZ28-BOAE3AT55R36KD20RZZFXJ3R5KG8BAGH:3AUSE%:51VQGRB$-NYYL/ZO%5T%U2GZNAR9U481I0NCB:6FSLUQ 3J8EYUP303GZ4DT17OU+KHR/N907DM1M.1F7JDWBB.T.-G-ZPHQFNPP2*GYCEUPI5.G07N1JL.71PJHXRRJ355DQUR2 LUY0F/-O2/0P3T4/GPEE8*GZV35GS4CU/SG.%3X:A0%Q2*TN4P.CQHI4GC78YEHCMQE7P9A4BBRFE3 QA/S9H1S7E/0AN2Q*P2*KSSUQ%-66ER07GD:SRLHY7B7DUL98*F3UFVI8347U*ZD% P3S0KKUEVE*0GYZ2*PE64QBYO-79*QSFOG0IV3CKE9B2OFGD11CL$WD/US.HG$3FGPSBCQ54BO.64RR%5R03HDVU3L8-5R%RF%9RRPUQDOPRB/OU9WEM77YZNGKU*:A GV-2M:+2P:BFURX+2JDNRZNXJU 7SRMUOQGDSMH5131U*I0UBP.WNKS000",
+    "chars": 877,
+    "modules": 93,
+    "filename": "semanal_unico.png"
+  },
+  {
+    "label": "GRANDE",
+    "payload": {
+      "schema_version": 1,
+      "plan_id": "f4736dd476c22ebc3d623be2939f4bf05c984416fcb282a7db6c72660c7a1a85",
+      "period_type": "monthly",
+      "start_date": "2027-01-15",
+      "end_date": "2027-02-13",
+      "items": [
+        {
+          "item_id": "d3cfa81d9e45e19241644343546535d899c71c17207d983b78f749701a1f4ea1",
+          "name": "Huevos",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "f3e531039ad7e1c8bef6ec66ca764c7a314b6b6963ba93c78581f8a2e157c816",
+          "name": "Pechuga de pollo",
+          "quantity": "751.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ed1c6a3162528483aad0999942225c79d3c808bf2ef13d6e1ceeb534d3472cea",
+          "name": "Calabacín",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "e2e8dcfde778dde25f26c8f0b7e55ccf4aecf0fbe4f6f0cdc7712b1689da73fa",
+          "name": "Curry",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        },
+        {
+          "item_id": "50e1c5f341f8002c4bc2ffb7faecd0b36a827e8579a16e8bec0951cab98c0e4e",
+          "name": "Pimiento rojo",
+          "quantity": "754.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "869dbc6557797c6b5568598a85fa2d94f55764c1d46a1b61363ab98afa1c4381",
+          "name": "Berenjena",
+          "quantity": "755.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0cc1bb2e17a9fc1ed95150e49313def36eed6e90c568b193336750b0c81ebe40",
+          "name": "Ñame",
+          "quantity": "756.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f0ce965a69377eb84400e0ce0cfaaa271c9fb02380d0670c399f99bcf4be1ed6",
+          "name": "Merluza",
+          "quantity": "757.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "69173741f1a3e9bc6234a21af60a9dddaf717c1e5e97af7635aad43e2fe87708",
+          "name": "Garbanzos",
+          "quantity": "758.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "add55474a12542ae1c550ffd92563c014710c07f05cd34810465c4a5d028317a",
+          "name": "Tomate cherry",
+          "quantity": "759.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "a3502b704589aaf02aabe95309ca2cbed87611f1900454d54284ca4fd9fd92d8",
+          "name": "Aceite de oliva",
+          "quantity": "760.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2be4a5cfe3517a405994439412a39091136c27488f04564cee50d48f36e8f329",
+          "name": "Sal yodada",
+          "quantity": "761.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "407fe528802d4a8b396321f97f755d9c77e58ce101423e9b762fbc178316c0b4",
+          "name": "Cebolla",
+          "quantity": "762.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4541101d170052b673d3a4887f72e472fb866c0c77dc819940232197450d9f6c",
+          "name": "Pasta integral",
+          "quantity": "763.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "d28cf516aaf33eda8ee20ce9afad73c2178a43aad13de71bdc11ec7f86244f0e",
+          "name": "Lentejas",
+          "quantity": "764.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "6a028bb6c88710b10fff89767ed3e1aa831ffd7aa03a03cb8952c10a759a3566",
+          "name": "Salmón",
+          "quantity": "765.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "adafe77441995b619c1018701ac950e2f7be9ff195c43148d74596e4f858df5f",
+          "name": "Ajo",
+          "quantity": "766.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2631f133fced04d8595cc5a1ca731fd76c22201dcae5aa2c6ebaba8ea0a92331",
+          "name": "Yogur natural",
+          "quantity": "767.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "36e01bf77d284b6840eacff5a19c3c188a591ccd4216281091e72c1e657d7815",
+          "name": "Patata",
+          "quantity": "768.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "333c743db324c13a4c41816eaa442ef1323a480ec4541967e78e2473121479fd",
+          "name": "Zanahoria",
+          "quantity": "769.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e5625e3a086687d18902d383aed6429f6a1a2eb152c5e55402fd2a52b0c1fefb",
+          "name": "Espárragos verdes",
+          "quantity": "770.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ba94442fda94fd021d81e59869b658c8a8d44f3512f02a06094a060549cfc9d9",
+          "name": "Queso",
+          "quantity": "771.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e4d62eb4ba246e5c998fb6a6e3ef646912a96497f20ce68ec7b18c92e4eb453d",
+          "name": "Pan",
+          "quantity": "772.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f4fd906b39d01e6375102ec7fd6ec5a1b1bfa2f81a4a8f582370313e94918f11",
+          "name": "Edamame",
+          "quantity": "773.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "336112760274e6177a283d22ef88ab0f15b69c52cf63cbbb7f190976b16089ea",
+          "name": "Arroz",
+          "quantity": "774.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "31ec59aff4ee2b2a20ef5f3738296312ee861f40e20d4c5f71ebdf007bb02db6",
+          "name": "Manzana",
+          "quantity": "775.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "6cbc19d8510c69c9c232dcb8d715a14b9e0ef1641fe82b6f705c08e8be59927d",
+          "name": "Brócoli",
+          "quantity": "776.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0457da77d99c7b9f6ba4a43b819ff99712ac3575e22ad1bd06b1ec05a73aad24",
+          "name": "Atún",
+          "quantity": "777.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "360839b81ec2e833fcfb5f8ce8d35c5cf685d1887ea37f560b6c4b5678fe280c",
+          "name": "Boniato",
+          "quantity": "778.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "bdb5174628b622f57b5857693fb68ca8b92631f7ce8bcd8b03f6eea431586afe",
+          "name": "Orégano",
+          "quantity": "779.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "effc46894de4df9750bb0f615019be1c42ec93fd569c7f548c227a2a61562f25",
+          "name": "Huevos (variedad 2)",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "698fdfb789b1196101db099b1f1cdafc41fcf91315da0280ad31a8256140ffd1",
+          "name": "Pechuga de pollo (variedad 2)",
+          "quantity": "781.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "34abece642fd17df8aefb90b81fd1f90a4f8ec598eced257a8644c061e0a3d8a",
+          "name": "Calabacín (variedad 2)",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "3b774d910a6d75d7a3fac3f01fc36fa9efb3c10f2ed82c304ae2f162f3ce4e85",
+          "name": "Curry (variedad 2)",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        },
+        {
+          "item_id": "b9bb7792e197f708b6193515c284d01ffc8514a226ec15b87c295dd2d9406504",
+          "name": "Pimiento rojo (variedad 2)",
+          "quantity": "784.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "72a60af54c650362e60a9b1790c3a142059d50c753688987138312ba16953567",
+          "name": "Berenjena (variedad 2)",
+          "quantity": "785.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "8783dfe14fa79e6acb905a7e20e98d507d421b566a9954b3104852e45678aaab",
+          "name": "Ñame (variedad 2)",
+          "quantity": "786.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "76fcdc5568d122e23e50dbce9a069c13ba4c05f69f4a8bb78e820464ed1ed15f",
+          "name": "Merluza (variedad 2)",
+          "quantity": "787.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "45fb3eceac1b33f114e454f0fb2d18815e99e8dbd75094cdd275a783ad447d68",
+          "name": "Garbanzos (variedad 2)",
+          "quantity": "788.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "757137fa2874671e9406f51fd7708d6ff0e9117e1b40e593c99af7a0b3017f68",
+          "name": "Tomate cherry (variedad 2)",
+          "quantity": "789.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "5ae1eeaf8dc2de4795c0367f1cff4d9f41a1dce30b96cf92d7dd7edf2f54fb8c",
+          "name": "Aceite de oliva (variedad 2)",
+          "quantity": "790.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "90b9cb64e76dffa15ac22fc0d9da5ec24ea1437fe27439b2684ee53c8fc0fe7f",
+          "name": "Sal yodada (variedad 2)",
+          "quantity": "791.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f44d72b144bb300ef8ef559bc3962768f226d448e9df2aa90b2bf1b5d5d04f4f",
+          "name": "Cebolla (variedad 2)",
+          "quantity": "792.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4d18f885161734dc40d5493957010a4d4c3cd33ab0fe80ef9ea74f30e2301d89",
+          "name": "Pasta integral (variedad 2)",
+          "quantity": "793.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "41f32659c28ecaf719ddb587b2e1960dc156b0991834bcfdbf3a49fd7db08ef1",
+          "name": "Lentejas (variedad 2)",
+          "quantity": "794.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "73a55d607318bcf0b70059d08505524cc42582c81ddcb883f4b50df6f36e2933",
+          "name": "Salmón (variedad 2)",
+          "quantity": "795.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "c18b06d5aae95ea8471cbac0361554b3c792d647f1801053ddbb8b280be10525",
+          "name": "Ajo (variedad 2)",
+          "quantity": "796.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "b0c74eb2586f2ec4d7742bdeb79de4b5791dba276cfbd5fbed8f5aff4af6ae0c",
+          "name": "Yogur natural (variedad 2)",
+          "quantity": "797.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "914f7040f613ddbb49a1d140c84992dd07ff338f5a37061888a701da4a7f0ff8",
+          "name": "Patata (variedad 2)",
+          "quantity": "798.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2725e4bd3a0517c8b8caad0c4f35f7770cc1c899202406b006747222a30750ef",
+          "name": "Zanahoria (variedad 2)",
+          "quantity": "799.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ed0ba114f2266f44e4938e190608bb54a5292e98b722d78c18606403af00652f",
+          "name": "Espárragos verdes (variedad 2)",
+          "quantity": "800.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "596c78ecca3461295f764687a40a0a6b87fe735f093b012c8346707d22e27f30",
+          "name": "Queso (variedad 2)",
+          "quantity": "801.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ce6d9e4e027c33fde453748f3047e7cb76321694c06b4ac2c1cd84817cde6af3",
+          "name": "Pan (variedad 2)",
+          "quantity": "802.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ecdde1401a5800e221c9c6153214d042f8a43fa938a6d7d95f7af0faa1de76ac",
+          "name": "Edamame (variedad 2)",
+          "quantity": "803.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "890e4cc6ea9aa2d252c69b4af8c69b6e4cbceddc009602a613dbebad82038cbf",
+          "name": "Arroz (variedad 2)",
+          "quantity": "804.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f3f74ab7cb8898aa9a9034f1d2a66c656861abf8fda2297c1f404514847359f3",
+          "name": "Manzana (variedad 2)",
+          "quantity": "805.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "dd71d067c287025d8929ac9541063087a0b752cb1be73c6a2bc5c6a8b878b718",
+          "name": "Brócoli (variedad 2)",
+          "quantity": "806.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2c100f8f4c3e41ecc9d210a153a2d11c548364ad83ebddecfb193f588f76f17d",
+          "name": "Atún (variedad 2)",
+          "quantity": "807.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "aeb2de039dbd7f9162d2b93ff865f8aa87e49ff9198570499dc5a9bb95001559",
+          "name": "Boniato (variedad 2)",
+          "quantity": "808.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "5e886cadb994d6d4f640e805973563f1be0b66621ab7d41d55bdde31186f6bc6",
+          "name": "Orégano (variedad 2)",
+          "quantity": "809.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4eb1312a277034fd531deae6069e82a78c4c43aaf45e2be663942e3a37d03425",
+          "name": "Huevos (variedad 3)",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "d77b69a6367d39845e5ec35d74b0e083940041acd0aa2dbe02d4489f7c59bdbc",
+          "name": "Pechuga de pollo (variedad 3)",
+          "quantity": "811.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2b0bf31fa6742190788774732dfc2772e5c2fa1523f6275a996cb8b676e866ec",
+          "name": "Calabacín (variedad 3)",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "7572c2687425a8b15e8e75ffcdddc36b32471a1cf7b023078617d7923147a49b",
+          "name": "Curry (variedad 3)",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        },
+        {
+          "item_id": "553a072a186dc34d8000a726ecf51cecbfe32331a319765c4a1d5fa545a9664b",
+          "name": "Pimiento rojo (variedad 3)",
+          "quantity": "814.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "1dcbfd913515d579a94afcfa9f9e5663005712beec973479af36486888b221f1",
+          "name": "Berenjena (variedad 3)",
+          "quantity": "815.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "3229b091909e26397e4f598b9760a54c6ee8896609a5835bfbe4dbb5d07581f2",
+          "name": "Ñame (variedad 3)",
+          "quantity": "816.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "02e0d93e429b80c846acb3f2f7aa96364033f71dbcbe9acc02cad1e720ad3f6d",
+          "name": "Merluza (variedad 3)",
+          "quantity": "817.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "27ae463fb493416ce01c7db9b59c49a16af73008ab0d07a3b83080a82ab331fe",
+          "name": "Garbanzos (variedad 3)",
+          "quantity": "818.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "c9ff96f17305acfec2c1553b84fd904b4077a86a201ce226e32a720418e86670",
+          "name": "Tomate cherry (variedad 3)",
+          "quantity": "819.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "fed01808b0d29924ffa8e2a9d29acc2243fed0ac63efb2eba23a28d905b4ecfa",
+          "name": "Aceite de oliva (variedad 3)",
+          "quantity": "820.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4c90d3b289b0451524e11b054ae20e3140750775ea7581fc15c74523632865c9",
+          "name": "Sal yodada (variedad 3)",
+          "quantity": "821.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "68db9b7f6788b98ae78a3dc1795b1b29158f9ec44296a35b4a8a388cf39d416f",
+          "name": "Cebolla (variedad 3)",
+          "quantity": "822.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "b26336cc7fabec65ef16fb848ceacbbe5692d38763050780980b7fbb6d43ebf6",
+          "name": "Pasta integral (variedad 3)",
+          "quantity": "823.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "71407017b54c7643ee02117a59f9593eb85fbe59b6f03f5f762719dcc0d91057",
+          "name": "Lentejas (variedad 3)",
+          "quantity": "824.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "d794a787108333221cbe1a786ade46bcc3a65129beb43dccc16f6d47ea03dbf1",
+          "name": "Salmón (variedad 3)",
+          "quantity": "825.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f42fd4ccffecf3362a730444b56a389cd9c9e3b36e3a83994c8f3a0daa646b09",
+          "name": "Ajo (variedad 3)",
+          "quantity": "826.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "ed32f7fa92e6db9f052079775e3d39ee03667825c31c6adb01ee4da2ab1f41ba",
+          "name": "Yogur natural (variedad 3)",
+          "quantity": "827.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "37c6ec613e3d2f8b00ac5e5758ea871b2f4d1bc0737b6dec1973558626d8ac04",
+          "name": "Patata (variedad 3)",
+          "quantity": "828.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e3599950f48ce516775fe8f314a017fb61bf6dc99aca93416ceece179bdc1a48",
+          "name": "Zanahoria (variedad 3)",
+          "quantity": "829.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "25b4bd9af3a62218eac77ca2cdddf2c8788b2eeccc28f310503c883f0e37ec35",
+          "name": "Espárragos verdes (variedad 3)",
+          "quantity": "830.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "2538577e8cc4f940f65dcbc926166e016d63a028063e55afcbfb130df73e3a03",
+          "name": "Queso (variedad 3)",
+          "quantity": "831.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "1a2a561f66f78fdebf52f5a2cd61d22f4afc7513e5dac77b85f868c70f3c389b",
+          "name": "Pan (variedad 3)",
+          "quantity": "832.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "c818c01b2de48deeda0986ec8b91b1497e6f822c1dc32c00dff3aaa0f5a39438",
+          "name": "Edamame (variedad 3)",
+          "quantity": "833.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "076502474b0a95a4ddf6b227b3f450498c41b97f35c2d4cdd64b13c68737a106",
+          "name": "Arroz (variedad 3)",
+          "quantity": "834.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "4ccecd4eb93ef1adb54ab78f23fdba598e5f7f2d73448d9b21032e89ad6b8bc4",
+          "name": "Manzana (variedad 3)",
+          "quantity": "835.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "8a0dc9e7cc4b31bf69befd16940c39485f2c72dcb8b728d5f34affb953992cd3",
+          "name": "Brócoli (variedad 3)",
+          "quantity": "836.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "e77c23d58553da41d570b7c91783b70416c9792599c655b6bfd0b3dfa8fa89e3",
+          "name": "Atún (variedad 3)",
+          "quantity": "837.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "d816b90c820b1c4f8cc92022551bff80738ee1bd813653acee1abb0a5a608574",
+          "name": "Boniato (variedad 3)",
+          "quantity": "838.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "bb22ff1f06d999809c9029d29f3295170b2b13c3e25d7cc516f20ead98a5be30",
+          "name": "Orégano (variedad 3)",
+          "quantity": "839.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "9c075ad8b17624ce64aa4f3186a1df40552c5fcb63651a1f1aad24ed89902627",
+          "name": "Huevos (variedad 4)",
+          "quantity": "12",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "51b409619eeac59d16d5acf2fe2a2c18817c4c42ff025366f629bdbc86266440",
+          "name": "Pechuga de pollo (variedad 4)",
+          "quantity": "841.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "8fc76f93e91317ac39307615a12eab9755b40759f29f7f72cc45c149c3f28d21",
+          "name": "Calabacín (variedad 4)",
+          "quantity": "2.5",
+          "unit": "unidades",
+          "detail": null
+        },
+        {
+          "item_id": "27a1af97bd70c0d4f4d65dafac6fecb95e3a573aea0fac5bcc48810d5098d15a",
+          "name": "Curry (variedad 4)",
+          "quantity": null,
+          "unit": null,
+          "detail": null
+        },
+        {
+          "item_id": "48754e4c507353f85acc0f981ac8fee60fdfc41dfa5dca8a727021df5666416b",
+          "name": "Pimiento rojo (variedad 4)",
+          "quantity": "844.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0cca4ebbd4f2fe18bb2dfa1f2a4bc8a14c2a8d1ca05743414ea92e263bffe617",
+          "name": "Berenjena (variedad 4)",
+          "quantity": "845.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "27183f0c05b7c61889eb00adb9db3fb4f3cf4a41575afa690ec6deb5e6d10656",
+          "name": "Ñame (variedad 4)",
+          "quantity": "846.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "0ad8a42278e852c5f0c7ff55ad6892107c1bba6231e046516199ddd314941701",
+          "name": "Merluza (variedad 4)",
+          "quantity": "847.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "3a13914a77e718a8b86d54325e506ab38264faf3d8d874cf6597da94ea7935ba",
+          "name": "Garbanzos (variedad 4)",
+          "quantity": "848.25",
+          "unit": "g",
+          "detail": null
+        },
+        {
+          "item_id": "f6eecfd9c74119c472978b046d4afde7386bbeb5c16b1261019ec741a66a8cc0",
+          "name": "Tomate cherry (variedad 4)",
+          "quantity": "849.25",
+          "unit": "g",
+          "detail": null
+        }
+      ],
+      "list_id": "6a3ef6f2fedc9e103ae817ec3dde960dc68e64b1f4cf420050c2da5f20247a4d",
+      "created_at": "2026-12-08T12:00:00+00:00"
+    },
+    "code": "HCQ2:KN1%UIN%HYISIW4OKA:6Q.0F$HH/2A8R914TC154+RD55CFHK:3N010000002H0N+HBC83WRN43XDW0JSKOH6%GDHAY/Q%C21XR0.O% LKZ59HG-DD%EGJX2MO22MV5XV.P74DMU5EIUVZ+H757X.6RPPLQHL/AM29N3WM8WKR42QHHL2FAMVW9.KI6-N.NTAM2ESQREK71HO*6B+BNOI-XHSOPIGI$JHJNH2MG82KWH84L9PTHQ:OT+DP8HBMR2+8YG4HGD-+PKVS7RMFKTA9G4O6KW967J1WFQRABCWUCVKFE26FUFRV CB:M0QQRMBMV7U7L%2EMLPRMVPU6%KBH.M$ RH%E.7GII7DJJP1G42T6DMLKP:/40ZRF0EWX4C6D0KHF9V/42327Q$AYKB2WUU3E*4AB-7/:VO9VP7NL9RS5IUOFW36:MCZ64O4M0%9B%47YVX1K JOEIR127-YQXTKIZIA1QOQ5G4JB6GZ+J%OE52QYTEPVI9VTY%C6UK.UI1YB+C9GO5R%N-1BL$SI2Q$8TT6JY7LK-J802L+NM:CQDG/JJZDUG*QH70AR4JZBMMNZFUEK4G6P2$AIU74*4JDE::0KG5XTLI-46GE5GSVVJ:4DOBUUHA60O30FH-ET/OFY15:2IOK7XAT.I357J2BLTEB2SXRBX+8FYGP1QKLF*W0L81N-6B38+2USX49TT%DWUSH8*PSRFX0O:9T/FE/JJZMUL0R27H9WLDFCUB41A3H*RS$7%:R+MDA7UZ15.MN*2P6112N4IE6G.6..NCNJK4TM99FLLRQH*9EW%OUCV -LK6O F0S+88YD%%B:4OBD8PJJK9W8+UR*HNN7-K68-63WJ8JULQ6C0F$47JKC5YND02ACP0VGEK4VEM64NCTAO2OU47.HC. VBQ79UML.P$PH8VK M9OQV+C9%%I55E5ZG0XN5C8GWD 3KYM86P34Y7*FL9JT:0UCWBY1D/6SZR6H5N*FFAM0UNPQU1PSB4LFYZOJ+GTA8:ODP*SFRAWLPC 10TBXG3Z+TD3PXKC.:VKFU:2S7+TIIJJ65%F2*YDODITSH0*G3.7IQU$AC%%JTNGHI9CG4ODIWY833STA43SDPC04WG5$58UF*T8%KSGHMCFDBR4LBAF27OMV/VC2TH//3AE2BDN4KN5Q9/JSM$S-LQEP3O-9XZM799Y/VV:6P9AYOS-%SE:3-54O-9 XIR99ATP.J2B$GT5UK.7J*A8US3JUMYOAJ3K2P587X/RG:CKQ63I7C5O7DCN4T8K7K469ATQ4G5TBK/H-7TGKJUW42+1AQ29428P7ESEZL8 D7GUIDZ834QB3K/XAWWUDL3MLGG6I2+1J65RNI8P7+QE*.0EEB:DFE6ME60+4T9TBG92%EJHAE0W8U766-P%KG9ATL4AMH63FLET7QRJODIHT7MNBU/5QXD$W0ZZ8YB6QDFQ3FS.GUWU67UYWH4%P0DNPJ6$46YOS*GPUUO15H:L4UUOMCHEL42+1Q+Q+9S0QS1XU37U3N05XUP1ME92C43QTGEKH9$1GDVSQ192L% 1:3E06BYOEHTJW6B9ATQ4G/VBTC0 %PCDN3$8FFC.NO/I52+1QT3:7AIT3*LP2AOM.PA+P%2DHRN0BWZ:6JHAR$H000",
+    "chars": 1661,
+    "modules": 129,
+    "filename": "grande_unico.png"
+  }
+]
