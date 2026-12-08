@@ -20,7 +20,11 @@ jobs:
       - name: Preparar únicamente recursos estáticos públicos
         run: |
           mkdir -p site
-          cp index.html app.js style.css sw.js manifest.webmanifest icon-*.png OFL-NunitoSans.txt site/
+          cp index.html app.js qr_protocol.js style.css sw.js manifest.webmanifest icon-*.png OFL-NunitoSans.txt site/
+          npm pack jsqr@1.4.0 --ignore-scripts --pack-destination /tmp
+          tar -xOf /tmp/jsqr-1.4.0.tgz package/dist/jsQR.js > site/jsQR.js
+          tar -xOf /tmp/jsqr-1.4.0.tgz package/LICENSE > site/LICENSE-jsQR.txt
+          test -s site/jsQR.js && test -s site/LICENSE-jsQR.txt
           curl --fail --location --retry 3 'https://raw.githubusercontent.com/googlefonts/NunitoSans/058bd7a2f33d6ad5ef1df985b3db403622016a8c/fonts/variable/NunitoSans%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf' -o site/NunitoSans-Variable.ttf
           test "$(wc -c < site/NunitoSans-Variable.ttf)" -gt 500000
       - uses: actions/setup-python@v5
@@ -28,6 +32,8 @@ jobs:
           python-version: '3.12.10'
       - name: Validar modelo JavaScript
         run: |
+          node --check qr_protocol.js
+          node tests/test_qr.mjs
           node --check app.js
           node --check sw.js
           node tests/test_model.mjs
