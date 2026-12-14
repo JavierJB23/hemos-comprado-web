@@ -43,7 +43,7 @@ def main():
             page.locator('#updateButton').click();page.locator('#file').set_input_files(str(Path(__file__).parent/'fixtures/block11/weekly.hcdata.json'));expect(page.locator('#status')).to_contain_text('Datos guardados');old=stored(page,'weekly');weekly_list(page);page.locator('.product').first.locator('.name').click();page.locator('#hidePurchased').check();expect(page.locator('#count')).to_contain_text('1 de')
             for name,data in originals.items():(site/name).write_bytes(data)
             page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page,"async()=>!!(await navigator.serviceWorker.getRegistration()).waiting",timeout=20000);ctx.close();ctx=None
-            page=launch();assert page.evaluate('()=>db.version')==2;assert stored(page,'weekly')==old;weekly_list(page);expect(page.locator('#count')).to_contain_text('1 de');expect(page.locator('#hidePurchased')).to_be_checked();ok('Exact published FIX01 → FIX02 with full snapshot, marks and preferences retained')
+            page=launch();assert page.evaluate('()=>db.version')==2;assert stored(page,'weekly')==old;weekly_list(page);expect(page.locator('#count')).to_contain_text('1 de');expect(page.locator('#hidePurchased')).to_be_checked();ok('Exact published FIX01 → FIX03 with full snapshot, marks and preferences retained')
             # Decode every fitting real Python image with the production jsQR dependency.
             for label,c in cases.items():
                 if c['frame'] is None:continue
