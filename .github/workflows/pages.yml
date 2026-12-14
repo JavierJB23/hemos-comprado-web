@@ -24,15 +24,15 @@ jobs:
       - uses: actions/checkout@v6
       - name: Archivar fuente móvil completa y SHA-256
         run: |
-          git archive --format=zip -o "$RUNNER_TEMP/HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE.zip" HEAD
+          git archive --format=zip -o "$RUNNER_TEMP/HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE.zip" HEAD
           cd "$RUNNER_TEMP"
-          sha256sum HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE.zip > HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE.sha256.txt
+          sha256sum HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE.zip > HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE.sha256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE
+          name: HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE
           path: |
-            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE.zip
-            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK11_FIX02_FULL_SOURCE.sha256.txt
+            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE.zip
+            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK11_FIX03_FULL_SOURCE.sha256.txt
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - name: Preparar únicamente recursos estáticos públicos
@@ -43,6 +43,7 @@ jobs:
           tar -xOf /tmp/jsqr-1.4.0.tgz package/dist/jsQR.js > site/jsQR.js
           tar -xOf /tmp/jsqr-1.4.0.tgz package/LICENSE > site/LICENSE-jsQR.txt
           test -s site/jsQR.js && test -s site/LICENSE-jsQR.txt
+          test -s site/compact_protocol.js
           curl --fail --location --retry 3 'https://raw.githubusercontent.com/googlefonts/NunitoSans/058bd7a2f33d6ad5ef1df985b3db403622016a8c/fonts/variable/NunitoSans%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf' -o site/NunitoSans-Variable.ttf
           test "$(wc -c < site/NunitoSans-Variable.ttf)" -gt 500000
       - uses: actions/setup-python@v5
@@ -72,6 +73,7 @@ jobs:
           python tests/test_snapshot_browser.py site
           python tests/test_snapshot_transport_browser.py site
           python tests/test_compact_browser.py site
+          python tests/test_fix03_browser.py site
       - uses: actions/upload-pages-artifact@v4
         if: ${{ inputs.publish }}
         with:
