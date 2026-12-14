@@ -1,8 +1,8 @@
 'use strict';
 // Bump VERSION whenever any static asset changes. No lists or user data in Cache Storage.
-const VERSION='04d-fix01-qr2',PREFIX='hc-shopping-'+self.registration.scope+'-',CACHE=PREFIX+VERSION;
+const VERSION='11-build01',PREFIX='hc-shopping-'+self.registration.scope+'-',CACHE=PREFIX+VERSION;
 const root=new URL('./',self.location.href);
-const required=['./','index.html','app.js','qr_protocol.js','jsQR.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','NunitoSans-Variable.ttf'].map(x=>new URL(x,root).href);
+const required=['./','index.html','app.js','snapshot_protocol.js','snapshot_ui.js','snapshot.css','qr_protocol.js','jsQR.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','NunitoSans-Variable.ttf'].map(x=>new URL(x,root).href);
 const font=new URL('NunitoSans-Variable.ttf',root).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

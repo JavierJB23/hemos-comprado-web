@@ -25,7 +25,7 @@ async function validate(input){
  return {id:p.list_id,payload:{...content,list_id:p.list_id,created_at:p.created_at},checked:[...checked],hide:backup?.hide===true,received_at:new Date().toISOString()};
 }
 function openDB(){return new Promise((resolve,reject)=>{
- const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{r.result.createObjectStore('lists',{keyPath:'id'});r.result.createObjectStore('meta');};r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Cierra otras ventanas de Hemos Comprado.'));
+ const r=indexedDB.open(DB_NAME,2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('lists'))d.createObjectStore('lists',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('snapshots'))d.createObjectStore('snapshots',{keyPath:'mode'});if(!d.objectStoreNames.contains('presentations'))d.createObjectStore('presentations',{keyPath:'id'});};r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Cierra otras ventanas de Hemos Comprado.'));
 });}
 let db=null,active=null,records=[],candidate=null,working=false,cacheReady=false,storageReady=false,cacheChecked=false,storageChecked=false,cacheCheckSequence=0;
 // All mutations commit before we display a success or a changed checkmark.
@@ -38,10 +38,10 @@ const req=(r,success,abort)=>{r.onsuccess=()=>{try{success(r.result);}catch(e){a
 const readAll=()=>tx(['lists'],'readonly',(t,done,abort)=>req(t.objectStore('lists').getAll(),done,abort));
 const readActive=()=>tx(['meta'],'readonly',(t,done,abort)=>req(t.objectStore('meta').get('active'),done,abort));
 const setActive=id=>tx(['meta'],'readwrite',(t,done,abort)=>req(t.objectStore('meta').put(id,'active'),()=>done(id),abort));
-async function saveNew(record,replaceId=null){return tx(['lists','meta'],'readwrite',(t,done,abort)=>{
+async function saveNew(record,replaceId=null){return tx(['lists','meta','snapshots'],'readwrite',(t,done,abort)=>{
  const store=t.objectStore('lists'),meta=t.objectStore('meta');req(store.get(record.id),existing=>{
   if(existing){meta.put(existing.id,'active');done({id:existing.id,duplicate:true});return;}
-  if(replaceId){req(store.get(replaceId),old=>{if(!old||!samePeriod(old,record))return abort(Error('La lista anterior ya no está disponible.'));store.delete(replaceId);store.put(record);meta.put(record.id,'active');done({id:record.id,duplicate:false});},abort);}
+  if(replaceId){req(t.objectStore('snapshots').getAll(),snapshots=>{if(snapshots.some(r=>r.packet.shopping.list_id===replaceId))return abort(Error('La lista está vinculada a un menú guardado. Guarda la nueva como lista independiente.'));req(store.get(replaceId),old=>{if(!old||!samePeriod(old,record))return abort(Error('La lista anterior ya no está disponible.'));store.delete(replaceId);store.put(record);meta.put(record.id,'active');done({id:record.id,duplicate:false});},abort);},abort);}
   else{store.put(record);meta.put(record.id,'active');done({id:record.id,duplicate:false});}
  },abort);
 });}
@@ -57,7 +57,7 @@ async function checkCache(){
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Preparación pendiente')),8000))]);
   const worker=navigator.serviceWorker.controller;if(!reg.active||!worker)throw Error('Control offline todavía pendiente.');
   const info=await new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Caché no comprobada'));},4000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};worker.postMessage({type:'HC_CACHE_CHECK'},[channel.port2]);});
-  if(seq===cacheCheckSequence)cacheReady=info.ready===true&&info.font===true;
+  if(seq===cacheCheckSequence)cacheReady=info.ready===true&&info.font===true&&typeof info.version==='string'&&info.version.startsWith('11-build01');
  }catch{if(seq===cacheCheckSequence)cacheReady=false;}
  if(seq===cacheCheckSequence){cacheChecked=true;updateOffline();}
 }
@@ -66,15 +66,17 @@ function status(s){$('status').textContent=s;$('status').hidden=!s;}
 function error(s){$('error').textContent=s;$('error').hidden=!s;}
 function fmtDate(s){return s.split('-').reverse().join('/');}
 function period(r){return fmtDate(r.payload.start_date)+' — '+fmtDate(r.payload.end_date);}
-function amount(i){return i.quantity===null?(i.detail||''):[i.quantity.replace('.',','),i.unit].filter(Boolean).join(' ');}
+function amount(i){return i.quantity===null?(i.detail||''):(typeof HCMobile!=='undefined'&&active&&HCMobile.approximate(active.id,i.item_id)?'≈ ':'')+[i.quantity.replace('.',','),i.unit].filter(Boolean).join(' ');}
 function samePeriod(a,b){return a.payload.period_type===b.payload.period_type&&a.payload.start_date===b.payload.start_date&&a.payload.end_date===b.payload.end_date;}
-let screen='home', conflictReturn=null, revealed=null, stream=null, scanTimer=null, scanEpoch=0, collector=null, scanningBusy=false;
-function navigate(next,id=null,historyMode='push'){
+let screen='menu', conflictReturn=null, revealed=null, stream=null, scanTimer=null, scanEpoch=0, collector=null, scanningBusy=false;
+function navigate(next,id=null,historyMode='push',context=null){
+ if(historyMode==='push'&&history.state)history.replaceState({...history.state,scroll:window.scrollY},'');
+ HCMobile.prepare(next,context);
  if(next!=='scan')stopCamera();screen=next;revealed=null;$('shareFallback').hidden=true;if(next!=='conflict')$('conflict').hidden=true;
  if(next==='list'){active=records.find(r=>r.id===id)||null;if(!active)screen='home';}
- if(historyMode==='push')history.pushState({hc:screen,id:active?.id},'');
- else if(historyMode==='replace')history.replaceState({hc:screen,id:active?.id},'');
- render();window.scrollTo(0,0);
+ if(historyMode==='push')history.pushState({hc:screen,id:active?.id,...HCMobile.state()},'');
+ else if(historyMode==='replace')history.replaceState({hc:screen,id:active?.id,...HCMobile.state()},'');
+ render();window.scrollTo(0,historyMode==='none'?context?.scroll||0:0);
 }
 function showList(id){navigate('list',id,(screen==='scan'||screen==='conflict'||screen==='list')?'replace':'push');}
 function returnHome(){if(history.state?.hc==='list'||history.state?.hc==='scan'||history.state?.hc==='conflict')history.back();else navigate('home',null,'replace');}
@@ -100,21 +102,21 @@ function listRow(r){
 function render(){
  revealed=null;const list=$('listChoices');list.replaceChildren();if(!records.length){const p=document.createElement('p');p.textContent='Todavía no tienes listas.';list.append(p);}records.forEach(r=>list.append(listRow(r)));
  $('lists').hidden=screen!=='home';$('homeActions').hidden=screen!=='home';$('openLists').hidden=screen!=='list';$('scanner').hidden=screen!=='scan';$('conflict').hidden=screen!=='conflict';$('shopping').hidden=screen!=='list'||!active;$('period').textContent=screen==='list'&&active?period(active):'';document.querySelector('footer').hidden=screen!=='home';updateOffline();
- if(screen!=='list'||!active){$('products').replaceChildren();return;}
+ if(screen!=='list'||!active){$('products').replaceChildren();HCMobile.render();return;}
  const total=active.payload.items.length,checked=new Set(active.checked),n=checked.size;
  $('count').textContent=`${n} de ${total} productos comprados`;$('pendingCount').textContent=`${total-n} productos pendientes`;$('progress').max=Math.max(1,total);$('progress').value=n;
  $('completed').hidden=total===0||n!==total;$('hidePurchased').checked=active.hide;
  const parent=$('products');parent.replaceChildren();let visible=0;
  for(const item of active.payload.items){const isChecked=checked.has(item.item_id);if(active.hide&&isChecked)continue;visible++;
   const row=document.createElement('label');row.className='product'+(isChecked?' checked':'');const input=document.createElement('input');input.type='checkbox';input.checked=isChecked;const name=document.createElement('span');name.className='name';name.textContent=item.name;const value=document.createElement('span');value.className='amount';value.textContent=amount(item);row.append(input,name,value);parent.append(row);
-  input.onchange=()=>{const want=input.checked,id=active.id;run(async()=>{await mutate(id,r=>{const marks=new Set(r.checked);want?marks.add(item.item_id):marks.delete(item.item_id);r.checked=[...marks];});await refresh(id);});};
+  input.onchange=()=>{const want=input.checked,id=active.id;run(async()=>{const updated=await mutate(id,r=>{const marks=new Set(r.checked);want?marks.add(item.item_id):marks.delete(item.item_id);r.checked=[...marks];});active=updated;records=records.map(r=>r.id===id?updated:r);const n=updated.checked.length;row.classList.toggle('checked',want);input.checked=want;if(updated.hide&&want)row.remove();$('count').textContent=`${n} de ${total} productos comprados`;$('pendingCount').textContent=`${total-n} productos pendientes`;$('progress').value=n;$('completed').hidden=total===0||n!==total;$('noRows').hidden=parent.children.length>0;$('noRows').textContent='No quedan productos pendientes visibles.';});};
  }
- $('noRows').hidden=visible>0;$('noRows').textContent=total===0?'No necesitamos comprar nada.':'No quedan productos pendientes visibles.';
+ $('noRows').hidden=visible>0;$('noRows').textContent=total===0?'No necesitamos comprar nada.':'No quedan productos pendientes visibles.';HCMobile.render();
 }
-function busyControls(value){document.querySelectorAll('#shopping input,#shopping button,#importButton,#listChoices button,#conflict button,#replaceTarget,#openLists,#cancelScan,#importFileButton,#homeFile').forEach(el=>{el.disabled=value;});}
-async function run(fn,ok){if(working)return;working=true;busyControls(true);error('');status('');try{await fn();if(ok)status(ok);}catch(e){error(e instanceof Error&&e.message.startsWith('La lista está')?e.message:'No hemos podido guardar o recuperar los cambios. Vuelve a intentarlo. Las listas guardadas no se han borrado.');try{await refresh(active?.id);}catch{storageReady=false;updateOffline();}}finally{working=false;busyControls(false);}}
+function busyControls(value){document.querySelectorAll('#shopping input,#shopping button,#importButton,#listChoices button,#conflict button,#replaceTarget,#openLists,#cancelScan,#importFileButton,#homeFile,#mobileTabs button,#updateButton,#mobileViews button,#mobileViews select,#purchaseContext button,#purchaseContext select').forEach(el=>{el.disabled=value;});}
+async function run(fn,ok){if(working)return;working=true;busyControls(true);error('');status('');try{await fn();if(ok)status(ok);}catch(e){error(e instanceof Error&&(e.message.startsWith('La lista está')||e.message.startsWith('La instantánea')||e.message.startsWith('Huella de integridad')||e.message.startsWith('Versión de datos')||e.message.startsWith('Formato de archivo')||e.message.startsWith('Preparación HTML'))?e.message:'No hemos podido guardar o recuperar los cambios. Vuelve a intentarlo. Las listas guardadas no se han borrado.');try{await refresh(active?.id);}catch{storageReady=false;updateOffline();}}finally{working=false;busyControls(false);}}
 async function importFile(file){
- if(!file||file.size>MAX_BYTES||!file.size)fail();let input;try{input=JSON.parse(await file.text());}catch{fail();}await importPayload(input);}
+ if(!file||file.size>HCSnapshot.MAX_BYTES||!file.size)fail();let raw,input;try{raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());input=JSON.parse(raw);}catch{fail();}if(input?.format==='HC-MOBILE-SNAPSHOT'){await HCMobile.importSnapshot(raw);return;}if(file.size>MAX_BYTES)fail();if(screen!=='home'&&screen!=='list'&&screen!=='scan'&&screen!=='conflict')navigate('home',null,'push');await importPayload(input);}
 async function importPayload(input){
  const record=await validate(input);
  const duplicate=records.find(r=>r.id===record.id);if(duplicate){await setActive(duplicate.id);await refresh(duplicate.id);showList(duplicate.id);status('Ya tenías esta lista. Conservamos tus marcas.');return;}
@@ -144,7 +146,7 @@ function setHandlers(){
  $('importFileButton').onclick=()=>{stopCamera();navigate('home',null,'replace');$('file').click();};
  $('homeFile').onclick=()=>$('file').click();
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.swipeRow'))closeReveal();});
- window.addEventListener('popstate',e=>{candidate=null;$('conflict').hidden=true;$('shareFallback').hidden=true;const state=e.state;navigate(state?.hc==='list'?'list':'home',state?.id,'none');});
+ window.addEventListener('popstate',e=>{candidate=null;$('conflict').hidden=true;$('shareFallback').hidden=true;const state=e.state;navigate(HCMobile.ownScreens.has(state?.hc)?state.hc:state?.hc==='list'?'list':'home',state?.id,'none',state);});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='scan'){navigate('home',null,'replace');}});
  window.addEventListener('pagehide',stopCamera);window.addEventListener('pageshow',()=>{if(screen==='scan'&&!stream)navigate('home',null,'replace');});
  $('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)run(()=>importFile(f));};
@@ -163,9 +165,9 @@ function setHandlers(){
  $('persist').onclick=async()=>{try{const granted=await navigator.storage?.persist?.();status(granted?'Almacenamiento protegido.':'No se pudo proteger el almacenamiento. Guarda una copia.');}catch{status('No se pudo proteger el almacenamiento.');}};
 }
 async function init(){
- history.replaceState({hc:'home'},'');
+ history.replaceState({hc:'menu'},'');
  $('importButton').disabled=true;
- try{db=await openDB();await probeStorage();storageReady=true;storageChecked=true;setHandlers();await refresh(null);$('importButton').disabled=false;}
+ try{db=await openDB();await probeStorage();storageReady=true;storageChecked=true;setHandlers();HCMobile.bind();await HCMobile.reload();await refresh(null);$('importButton').disabled=false;}
  catch{storageReady=false;storageChecked=true;error('No se ha podido abrir el almacenamiento local. No guardaremos ninguna lista hasta que esté disponible.');updateOffline();}
  if(navigator.serviceWorker){navigator.serviceWorker.addEventListener('controllerchange',checkCache);window.addEventListener('pageshow',checkCache);}
  await checkCache();
