@@ -68,7 +68,7 @@ function fmtDate(s){return s.split('-').reverse().join('/');}
 function period(r){return fmtDate(r.payload.start_date)+' — '+fmtDate(r.payload.end_date);}
 function amount(i){return i.quantity===null?(i.detail||''):(typeof HCMobile!=='undefined'&&active&&HCMobile.approximate(active.id,i.item_id)?'≈ ':'')+[i.quantity.replace('.',','),i.unit].filter(Boolean).join(' ');}
 function samePeriod(a,b){return a.payload.period_type===b.payload.period_type&&a.payload.start_date===b.payload.start_date&&a.payload.end_date===b.payload.end_date;}
-let screen='menu', conflictReturn=null, revealed=null, stream=null, scanTimer=null, scanEpoch=0, collector=null, scanningBusy=false;
+let screen='menu', conflictReturn=null, revealed=null, stream=null, scanTimer=null, scanEpoch=0, collector=null, scanningBusy=false, scanMode="shopping", scanAbort=null;
 function navigate(next,id=null,historyMode='push',context=null){
  if(historyMode==='push'&&history.state)history.replaceState({...history.state,scroll:window.scrollY},'');
  HCMobile.prepare(next,context);
@@ -113,10 +113,10 @@ function render(){
  }
  $('noRows').hidden=visible>0;$('noRows').textContent=total===0?'No necesitamos comprar nada.':'No quedan productos pendientes visibles.';HCMobile.render();
 }
-function busyControls(value){document.querySelectorAll('#shopping input,#shopping button,#importButton,#listChoices button,#conflict button,#replaceTarget,#openLists,#cancelScan,#importFileButton,#homeFile,#mobileTabs button,#updateButton,#mobileViews button,#mobileViews select,#purchaseContext button,#purchaseContext select').forEach(el=>{el.disabled=value;});}
+function busyControls(value){document.querySelectorAll('#shopping input,#shopping button,#importButton,#listChoices button,#conflict button,#replaceTarget,#openLists,#cancelScan,#importFileButton,#homeFile,#mobileTabs button,#updateButton,#mobileViews button,#mobileViews select,#scanData').forEach(el=>{el.disabled=value;});}
 async function run(fn,ok){if(working)return;working=true;busyControls(true);error('');status('');try{await fn();if(ok)status(ok);}catch(e){error(e instanceof Error&&(e.message.startsWith('La lista está')||e.message.startsWith('La instantánea')||e.message.startsWith('Huella de integridad')||e.message.startsWith('Versión de datos')||e.message.startsWith('Formato de archivo')||e.message.startsWith('Preparación HTML'))?e.message:'No hemos podido guardar o recuperar los cambios. Vuelve a intentarlo. Las listas guardadas no se han borrado.');try{await refresh(active?.id);}catch{storageReady=false;updateOffline();}}finally{working=false;busyControls(false);}}
 async function importFile(file){
- if(!file||file.size>HCSnapshot.MAX_BYTES||!file.size)fail();let raw,input;try{raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());input=JSON.parse(raw);}catch{fail();}if(input?.format==='HC-MOBILE-SNAPSHOT'){await HCMobile.importSnapshot(raw);return;}if(file.size>MAX_BYTES)fail();if(screen!=='home'&&screen!=='list'&&screen!=='scan'&&screen!=='conflict')navigate('home',null,'push');await importPayload(input);}
+ if(!file||file.size>HCSnapshot.MAX_BYTES||!file.size)fail();let raw,input;try{raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());input=JSON.parse(raw);}catch{fail();}if(input?.format==='HC-MOBILE-SNAPSHOT'){if(/^ENSAYO_/i.test(file.name))await HCMobile.importProbe(raw);else await HCMobile.importSnapshot(raw);return;}if(file.size>MAX_BYTES)fail();if(screen!=='home'&&screen!=='list'&&screen!=='scan'&&screen!=='conflict')navigate('home',null,'push');await importPayload(input);}
 async function importPayload(input){
  const record=await validate(input);
  const duplicate=records.find(r=>r.id===record.id);if(duplicate){await setActive(duplicate.id);await refresh(duplicate.id);showList(duplicate.id);status('Ya tenías esta lista. Conservamos tus marcas.');return;}
@@ -126,14 +126,28 @@ async function importPayload(input){
 async function storeCandidate(record,replaceId=null){const result=await saveNew(record,replaceId);await refresh(result.id);candidate=null;$('conflict').hidden=true;showList(result.id);status(result.duplicate?'Ya tenías esta lista. Conservamos tus marcas.':'');}
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function shareText(){return 'HEMOS COMPRADO\n'+period(active)+'\n\n'+active.payload.items.map(i=>(active.checked.includes(i.item_id)?'☑ ':'☐ ')+i.name+(amount(i)?' — '+amount(i):'')).join('\n');}
-function stopCamera(){scanEpoch++;clearTimeout(scanTimer);scanTimer=null;scanningBusy=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const video=$('cameraVideo');if(video)video.srcObject=null;collector=null;}
-async function startCamera(){
- if(working||!storageReady)return;candidate=null;$('conflict').hidden=true;error('');status('');stopCamera();navigate('scan');collector=new HCQR.Collector();const epoch=++scanEpoch;const video=$('cameraVideo');$('scanStatus').textContent='Escanea el código de HEMOS COMIDO.';
+function stopCamera(){scanEpoch++;if(scanAbort){scanAbort.abort();scanAbort=null;}clearTimeout(scanTimer);scanTimer=null;scanningBusy=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const video=$('cameraVideo');if(video)video.srcObject=null;collector=null;}
+async function startCamera(mode="shopping",dataOnly=false,retry=false){
+ if(working||!storageReady)return;candidate=null;$('conflict').hidden=true;error('');status('');stopCamera();scanMode=mode;const snapshot=mode==='snapshot';navigate('scan',null,retry?'replace':'push');collector=snapshot?new HCTransport.Collector():new HCQR.Collector();$('scanData').hidden=true;const epoch=++scanEpoch,scanDeadline=Date.now()+900000;const video=$('cameraVideo');$('scanStatus').textContent=snapshot?'Escanea el QR de actualización.':'Escanea el código de HEMOS COMIDO.';
  try{if(!navigator.mediaDevices?.getUserMedia||typeof jsQR!=='function')throw Error('Cámara no disponible');const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(epoch!==scanEpoch||screen!=='scan'||document.hidden){acquired.getTracks().forEach(t=>t.stop());return;}stream=acquired;stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(epoch===scanEpoch){stopCamera();$('scanStatus').textContent='Cámara interrumpida. Vuelve a abrir el lector o importa un archivo.';}},{once:true}));video.srcObject=stream;await video.play();if(epoch!==scanEpoch)return;
   const canvas=$('scanCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
-  const tick=async()=>{if(epoch!==scanEpoch||screen!=='scan'||document.hidden)return;
+  const tick=async()=>{if(epoch!==scanEpoch||screen!=='scan'||document.hidden)return;if(snapshot&&Date.now()>scanDeadline){stopCamera();$('scanStatus').textContent='Escaneo caducado. Vuelve a intentarlo.';$('scanData').hidden=false;return;}
    try{if(video.readyState>=2&&video.videoWidth&&video.videoHeight&&!scanningBusy){const scale=Math.min(1,1920/Math.max(video.videoWidth,video.videoHeight));canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);ctx.drawImage(video,0,0,canvas.width,canvas.height);const image=ctx.getImageData(0,0,canvas.width,canvas.height);const code=jsQR(image.data,image.width,image.height,{inversionAttempts:'dontInvert'});
-    if(code){scanningBusy=true;try{const result=await collector.add(code.data);if(epoch!==scanEpoch)return;$('scanStatus').textContent=result.total>1?`Recibidos ${result.received} de ${result.total} códigos.`:'Lista recibida.';if(result.payload){if(result.payload.schema_version!==1)throw Error('Código QR dañado o incompatible.');await validate(result.payload);if(epoch!==scanEpoch)return;stopCamera();await run(()=>importPayload(result.payload));if(screen==='scan')navigate('home',null,'replace');return;}}catch(e){if(epoch===scanEpoch)$('scanStatus').textContent=e.message||'Código no válido.';}finally{scanningBusy=false;}}
+    if(code){scanningBusy=true;let viaNetwork=false;try{
+      if(snapshot){let result;
+        if(code.data.startsWith('HCS1:')&&!dataOnly){
+          // Do not mix a partial optical transfer with a new session.
+          if(collector.key)throw Error('Termina o cancela el QR de datos.');
+          HCTransport.parseSession(code.data);viaNetwork=true;scanAbort=new AbortController();$('scanStatus').textContent='Recibiendo datos…';
+          try{result=await HCTransport.receiveSession(code.data,{signal:scanAbort.signal,onProgress:(n,total)=>{if(epoch===scanEpoch&&total>0)$('scanStatus').textContent=`Recibiendo datos: ${Math.min(100,Math.floor(n/total*100))}%`;}});}
+          catch(e){if(epoch===scanEpoch){stopCamera();$('scanStatus').textContent=e.message==='Sesión caducada.'?'Sesión caducada. Genera otro QR o usa QR de datos.':'No se pudo conectar por Wi-Fi. Selecciona QR DE DATOS en el PC.';$('scanData').hidden=false;}return;}
+        }else if(code.data.startsWith('HCD1:')){result=await collector.add(code.data);if(epoch!==scanEpoch)return;$('scanStatus').textContent=`Recibidos ${result.received} de ${result.total} códigos.`;}
+        else throw Error('Escanea un QR de actualización compatible.');
+        if(epoch!==scanEpoch)return;
+        if(result?.raw){await HCSnapshot.parse(result.raw,validate);if(epoch!==scanEpoch)return;stopCamera();await run(()=>result.demo?HCMobile.importProbe(result.raw):HCMobile.importSnapshot(result.raw));if(screen==='scan')navigate('update',null,'replace');return;}
+      }else{const result=await collector.add(code.data);if(epoch!==scanEpoch)return;$('scanStatus').textContent=result.total>1?`Recibidos ${result.received} de ${result.total} códigos.`:'Lista recibida.';if(result.payload){if(result.payload.schema_version!==1)throw Error('Código QR dañado o incompatible.');await validate(result.payload);if(epoch!==scanEpoch)return;stopCamera();await run(()=>importPayload(result.payload));if(screen==='scan')navigate('home',null,'replace');return;}}
+     }catch(e){if(epoch===scanEpoch){if(viaNetwork){stopCamera();$('scanStatus').textContent='Copia no válida. Usa QR DE DATOS o un archivo.';$('scanData').hidden=false;return;}$('scanStatus').textContent=e.message||'Código no válido.';}}finally{if(epoch===scanEpoch)scanningBusy=false;}}
+
    }}catch{if(epoch===scanEpoch)$('scanStatus').textContent='No se pudo leer el código. Inténtalo de nuevo.';}
    if(epoch===scanEpoch)scanTimer=setTimeout(tick,180);
   };tick();
@@ -141,14 +155,14 @@ async function startCamera(){
 }
 function setHandlers(){
  $('openLists').onclick=()=>{if(!working){candidate=null;$('conflict').hidden=true;status('');error('');returnHome();}};
- $('importButton').onclick=startCamera;
+ $('importButton').onclick=()=>startCamera('shopping');$('scanData').onclick=()=>startCamera('snapshot',true,true);
  $('cancelScan').onclick=()=>{stopCamera();returnHome();};
- $('importFileButton').onclick=()=>{stopCamera();navigate('home',null,'replace');$('file').click();};
+ $('importFileButton').onclick=()=>{const dest=scanMode==='snapshot'?'update':'home';stopCamera();navigate(dest,null,'replace');$('file').click();};
  $('homeFile').onclick=()=>$('file').click();
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.swipeRow'))closeReveal();});
  window.addEventListener('popstate',e=>{candidate=null;$('conflict').hidden=true;$('shareFallback').hidden=true;const state=e.state;navigate(HCMobile.ownScreens.has(state?.hc)?state.hc:state?.hc==='list'?'list':'home',state?.id,'none',state);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='scan'){navigate('home',null,'replace');}});
- window.addEventListener('pagehide',stopCamera);window.addEventListener('pageshow',()=>{if(screen==='scan'&&!stream)navigate('home',null,'replace');});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='scan'){navigate(scanMode==='snapshot'?'update':'home',null,'replace');}});
+ window.addEventListener('pagehide',stopCamera);window.addEventListener('pageshow',()=>{if(screen==='scan'&&!stream)navigate(scanMode==='snapshot'?'update':'home',null,'replace');});
  $('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)run(()=>importFile(f));};
  $('keepNew').onclick=()=>candidate&&run(()=>storeCandidate(candidate));
  $('replaceOld').onclick=()=>{if(candidate&&confirm('¿Sustituimos esta lista? Se perderán sus marcas actuales.'))run(()=>storeCandidate(candidate,$('replaceTarget').value));};
