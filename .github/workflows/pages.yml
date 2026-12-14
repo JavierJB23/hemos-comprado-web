@@ -1,6 +1,12 @@
 name: Publicar Hemos Comprado
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar en la PWA instalada (solo tras validar y autorizar)"
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
   pages: write
@@ -20,7 +26,7 @@ jobs:
       - name: Preparar únicamente recursos estáticos públicos
         run: |
           mkdir -p site
-          cp index.html app.js qr_protocol.js style.css sw.js manifest.webmanifest icon-*.png OFL-NunitoSans.txt site/
+          cp index.html app.js qr_protocol.js snapshot_protocol.js snapshot_ui.js snapshot.css style.css sw.js manifest.webmanifest icon-*.png OFL-NunitoSans.txt site/
           npm pack jsqr@1.4.0 --ignore-scripts --pack-destination /tmp
           tar -xOf /tmp/jsqr-1.4.0.tgz package/dist/jsQR.js > site/jsQR.js
           tar -xOf /tmp/jsqr-1.4.0.tgz package/LICENSE > site/LICENSE-jsQR.txt
@@ -38,15 +44,21 @@ jobs:
           node --check sw.js
           node tests/test_model.mjs
           node tests/test_worker.mjs
+          node --check snapshot_protocol.js
+          node --check snapshot_ui.js
+          node tests/test_snapshot.mjs
           python -m json.tool manifest.webmanifest > /dev/null
       - name: Validar reapertura offline en navegador de escritorio
         run: |
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium
           python tests/test_browser.py site
+          python tests/test_snapshot_browser.py site
       - uses: actions/upload-pages-artifact@v4
+        if: ${{ inputs.publish }}
         with:
           path: site
       - name: Deploy
+        if: ${{ inputs.publish }}
         id: deployment
         uses: actions/deploy-pages@v4
