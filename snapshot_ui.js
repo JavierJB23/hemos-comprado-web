@@ -1,7 +1,7 @@
 /* BLOCK 11 — extends the existing purchase PWA, using its same database/transactions. */
 (function(root){'use strict';
  const modes=['weekly','biweekly','monthly'],labels={weekly:'SEMANAL',biweekly:'BISEMANAL',monthly:'MENSUAL'};
- const ownScreens=new Set(['menu','plan','recipe','pantry','update']);
+ const ownScreens=new Set(['menu','plan','pantry','update']);
  let snapshots=[],presentations={},view={mode:null,week:0,recipe:null},pantryQuery='';
  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  const btn=(text,action,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=()=>{if(!working)action();};return b;};
@@ -24,16 +24,14 @@
    const result={};let remaining=3;const got=(k,v)=>{result[k]=v;if(!--remaining)done(result);};
    req(t.objectStore('snapshots').getAll(),v=>got('snapshots',v),abort);req(t.objectStore('presentations').getAll(),v=>got('presentations',v),abort);req(t.objectStore('meta').get('mobile_context'),v=>got('mode',v),abort);
   });
-  const valid=[];for(const r of data.snapshots){try{if(r.mode!==r.packet.plan.period_type||typeof r.received_at!=='string')throw Error('Datos guardados no válidos');await HCSnapshot.validate(r.packet,validate);valid.push(r);}catch{error('Una copia guardada no ha superado la validación. No se ha borrado. Vuelve a importarla desde Windows.');}}
+  const valid=[];for(const r of data.snapshots){try{if(r.mode!==r.packet.plan.period_type||typeof r.received_at!=='string')throw Error('Datos guardados no válidos');await (r.packet.format==='HC-MOBILE-CONSULTATION'?HCCompact.validate(r.packet,validate):HCSnapshot.validate(r.packet,validate));valid.push(r);}catch{error('Una copia guardada no ha superado la validación. No se ha borrado. Vuelve a importarla desde Windows.');}}
   snapshots=valid;presentations=Object.fromEntries(data.presentations.map(r=>[r.id,r.items]));
   if(!modeRecord(view.mode))view.mode=modeRecord(data.mode)?data.mode:latest()?.mode||null;
  }
  function selectMode(mode){if(!modeRecord(mode))return;view.mode=mode;view.week=0;view.recipe=null;pantryQuery='';}
  function state(){return {...view};}
  function prepare(next,ctx){if(ctx){if(modes.includes(ctx.mode))view.mode=ctx.mode;if(Number.isInteger(ctx.week))view.week=Math.max(0,ctx.week);if(typeof ctx.recipe==='string'||ctx.recipe===null)view.recipe=ctx.recipe;}if(!modeRecord(view.mode))view.mode=latest()?.mode||null;}
- function showRecipe(mode,recipe,week){navigate('recipe',null,'push',{mode,recipe,week});}
- function recipeButton(p,slot,week){const r=p.recipes.find(r=>r.id===slot.recipe_id);const b=btn(r?.name||'Receta no disponible',()=>showRecipe(p.plan.period_type,slot.recipe_id,week),'hc-meal');return b;}
- function mealPair(p,day,week){const e=el('div',undefined,'hc-meal-pair');for(const meal of ['COMIDA','CENA']){const slot=p.plan.slots.find(s=>s.date===day&&s.meal===meal);const col=el('div');col.append(el('span',meal,'hc-kicker'));if(slot)col.append(recipeButton(p,slot,week));else col.append(caption('No disponible'));if(slot?.locked)col.append(caption('Bloqueada'));e.append(col);}return e;}
+ function mealPair(p,day,week){const e=el('div',undefined,'hc-meal-pair');for(const meal of ['COMIDA','CENA']){const slot=p.plan.slots.find(s=>s.date===day&&s.meal===meal);const col=el('div');col.append(el('span',meal,'hc-kicker'));if(slot)col.append(el('p',slot.title??p.recipes?.find(r=>r.id===slot.recipe_id)?.name??'No disponible','hc-meal'));else col.append(caption('No disponible'));e.append(col);}return e;}
  function renderMenu(target){
   const today=civilToday(),eligible=snapshots.filter(r=>r.packet.plan.start_date<=today&&r.packet.plan.end_date>=today);const r=eligible.find(r=>r.mode===view.mode)||eligible.sort((a,b)=>b.received_at.localeCompare(a.received_at))[0];
   const todayCard=box(title('¿Qué comemos hoy?'));todayCard.classList.add('hc-today');
@@ -46,12 +44,6 @@
   if(total>1){const weeks=el('nav',undefined,'hc-weeks');weeks.setAttribute('aria-label','Semanas del menú');for(let i=0;i<total;i++){const b=btn('Semana '+(i+1),()=>{view.week=i;navigate('plan',null,'replace',view);},view.week===i?'primary':'');b.setAttribute('aria-current',view.week===i?'true':'false');weeks.append(b);}target.append(weeks);}
   target.append(caption(fmtDate(days[0])+' — '+fmtDate(days.at(-1))));const today=civilToday();if(all.includes(today)&&!days.includes(today))target.append(btn('Ir a hoy',()=>{view.week=Math.floor(all.indexOf(today)/7);navigate('plan',null,'replace',view);}));
   for(const day of days){const card=box(el('h3',dayLabel(day)),mealPair(p,day,view.week));card.classList.add('hc-postit');if(day===today){card.classList.add('hc-is-today');card.prepend(el('span','HOY','hc-kicker'));}target.append(card);}
-  target.append(btn('Guardar copia del menú',()=>download(HCSnapshot.canonical(p),`HemosComido_${p.plan.start_date}_${r.mode}.hcdata.json`,'application/json')));
- }
- function renderRecipe(target){const p=packet(),r=p?.recipes.find(r=>r.id===view.recipe);target.append(btn('← Volver al menú',()=>{if(history.state?.hc==='recipe')history.back();else navigate('plan',null,'replace',view);}));if(!r){target.append(box(title('Receta no disponible')));return;}
-  target.append(box(title(r.name),caption(r.category+(r.kcal===null?'':' · '+r.kcal.replace('.',',')+' kcal')),context(p)));
-  const list=el('ul',undefined,'hc-ingredients');for(const i of r.ingredients){const li=el('li');li.append(el('strong',i.name));const raw=i.raw_text||[i.quantity?.replace('.',','),i.unit].filter(Boolean).join(' ');if(raw)li.append(el('span',raw));list.append(li);}target.append(box(title('INGREDIENTES'),list));
-  const note=el('div',undefined,'hc-note');try{HCSnapshot.renderNote(note,r.preparation);}catch{note.textContent='Preparación no disponible.';}target.append(box(title('PREPARACIÓN Y ANOTACIONES'),note),btn('Volver arriba',()=>window.scrollTo(0,0)));
  }
  const formatQty=(q,u,approx=false)=>q===null?'No especificado':(approx?'≈ ':'')+q.replace('.',',')+(u?' '+u:'');
  function renderPantry(target){target.append(title('HEMOS ALMACENADO'));if(!packet()){target.append(empty());return;}const p=packet();target.append(modePicker(),context(p),caption(captured(selected())));const input=el('input');input.type='search';input.placeholder='Buscar ingrediente';input.setAttribute('aria-label','Buscar ingrediente');input.value=pantryQuery;const filter=el('div',undefined,'hc-filter');filter.append(input,btn('Limpiar',()=>{pantryQuery='';input.value='';rows();}));target.append(filter);const holder=el('div');target.append(holder);
@@ -60,26 +52,28 @@
  }
  function renderUpdate(target){target.append(btn('← Atrás',()=>history.back()),title('HEMOS ACTUALIZADO'));const r=selected();
   if(r)target.append(caption(labels[r.mode]+' · '+range(r.packet)),caption(captured(r)));
-  target.append(btn('ESCANEAR QR',()=>startCamera('snapshot'),'primary'),btn('IMPORTAR ARCHIVO',()=>{$('file').click();}));
-  if(r){const actions=el('details');actions.append(el('summary','Opciones'),btn('Guardar copia del menú',()=>download(HCSnapshot.canonical(r.packet),`HemosComido_${r.packet.plan.start_date}_${r.mode}.hcdata.json`,'application/json')));
+  target.append(btn('ESCANEAR QR',()=>startCamera('snapshot'),'primary'));const actions=el('details');actions.append(el('summary','Opciones'),btn('IMPORTAR ARCHIVO',()=>{$('file').click();}));
+  if(r){actions.append(btn('Guardar copia del menú',()=>download(HCSnapshot.canonical(r.packet),`HemosComido_${r.packet.plan.start_date}_${r.mode}.hcdata.json`,'application/json')));
    if(!records.some(x=>x.id===r.packet.shopping.list_id))actions.append(btn('Recuperar lista asociada',()=>run(async()=>{await saveNew(await validate(r.packet.shopping));await refresh(r.packet.shopping.list_id);showList(r.packet.shopping.list_id);}))); 
-   actions.append(btn('Eliminar copia de '+labels[r.mode],()=>{if(confirm('¿Eliminar este menú? Las listas no se borrarán.'))run(async()=>{await tx(['snapshots'],'readwrite',(t,done,abort)=>req(t.objectStore('snapshots').delete(r.mode),done,abort));await reload();render();});},'danger'));target.append(actions);}
+   actions.append(btn('Eliminar copia de '+labels[r.mode],()=>{if(confirm('¿Eliminar este menú? Las listas no se borrarán.'))run(async()=>{await tx(['snapshots'],'readwrite',(t,done,abort)=>req(t.objectStore('snapshots').delete(r.mode),done,abort));await reload();render();});},'danger'));}actions.append(btn('Copias históricas',()=>run(async()=>{const history=await tx(['meta'],'readonly',(t,done,abort)=>{const a=[];const q=t.objectStore('meta').openCursor();req(q,c=>{if(c){if(typeof c.key==='string'&&c.key.startsWith('historical_snapshot:'))a.push(c.value);c.continue();}else done(a);},abort);});if(!history.length){status('No hay copias históricas.');return;}const holder=el('div');for(const r of history)holder.append(btn(labels[r.mode]+' · '+range(r.packet),()=>download(HCSnapshot.canonical(r.packet),`HemosComido_historico_${r.packet.plan.start_date}_${r.mode}.hcdata.json`,'application/json')));actions.append(holder);})));target.append(actions);
  }
- function renderMobile(){const target=$('mobileViews');if(!target)return;const own=ownScreens.has(screen);target.hidden=!own;target.replaceChildren();if(own){if(screen==='menu')renderMenu(target);else if(screen==='plan')renderPlan(target);else if(screen==='recipe')renderRecipe(target);else if(screen==='pantry')renderPantry(target);else renderUpdate(target);}
+ function renderMobile(){const target=$('mobileViews');if(!target)return;const own=ownScreens.has(screen);target.hidden=!own;target.replaceChildren();if(own){if(screen==='menu')renderMenu(target);else if(screen==='plan')renderPlan(target);else if(screen==='pantry')renderPantry(target);else renderUpdate(target);}
   const tab=screen==='pantry'?'pantry':['home','list','scan','conflict'].includes(screen)?'home':'menu';for(const b of document.querySelectorAll('#mobileTabs button'))b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false');$('mobileTabs').hidden=['scan','conflict'].includes(screen);$('updateButton').hidden=['scan','conflict','update'].includes(screen);
  }
  function bind(){for(const b of document.querySelectorAll('#mobileTabs button'))b.onclick=()=>{if(!working){if(screen!==b.dataset.tab)navigate(b.dataset.tab,null,'push');}};$('updateButton').onclick=()=>{if(!working)navigate('update',null,'push');};}
- async function importSnapshot(raw){status('Validando datos…');const p=await HCSnapshot.parse(raw,validate),mode=p.plan.period_type,old=modeRecord(mode);const expected=old?.packet.snapshot_id||null;const duplicate=expected===p.snapshot_id;
+ async function importSnapshot(raw){status('Validando datos…');return importPacket(await HCCompact.parse(raw,validate));}
+ async function importPacket(p){if(p.demo===true)return importProbePacket(p);const mode=p.plan.period_type,old=modeRecord(mode);const expected=old?.packet.snapshot_id||null;const duplicate=expected===p.snapshot_id;
   if(old&&!duplicate&&!confirm(`¿Sustituir ${labels[mode]} (${range(old.packet)}) por ${range(p)}? Las listas y marcas se conservan.`)){status('Actualización cancelada.');return;}
   const record=await validate(p.shopping);status('Guardando…');
   await tx(['snapshots','lists','presentations','meta'],'readwrite',(t,done,abort)=>{
    const ss=t.objectStore('snapshots'),ls=t.objectStore('lists'),ms=t.objectStore('meta'),ps=t.objectStore('presentations');req(ss.get(mode),current=>{if((current?.packet.snapshot_id||null)!==expected)return abort(Error('La instantánea está siendo modificada en otra ventana. Reintenta.'));
-    req(ls.get(record.id),existing=>{if(!existing)ls.put(record);if(!duplicate)ss.put({mode,packet:p,received_at:new Date().toISOString()});ps.put({id:record.id,items:p.shopping_presentation.items});ms.put(mode,'mobile_context');done(true);},abort);
+    req(ls.get(record.id),existing=>{if(!existing)ls.put(record);if(!duplicate){if(current?.packet.format==='HC-MOBILE-SNAPSHOT'&&p.format==='HC-MOBILE-CONSULTATION')ms.put(current,'historical_snapshot:'+current.packet.snapshot_id);ss.put({mode,packet:p,received_at:new Date().toISOString()});}ps.put({id:record.id,items:p.shopping_presentation.items});ms.put(mode,'mobile_context');done(true);},abort);
    },abort);
   });
-  await reload();selectMode(mode);await refresh(null);navigate('plan',null,'replace',view);status(duplicate?'Ya tenías estos datos. Conservamos tus marcas.':'Datos guardados.');
+  await reload();if(modeRecord(mode)?.packet.snapshot_id!==p.snapshot_id)throw Error('No se pudo verificar el menú guardado.');await refresh(null);if(!records.some(x=>x.id===record.id)||HCSnapshot.canonical(presentations[record.id])!==HCSnapshot.canonical(p.shopping_presentation.items))throw Error('No se pudo verificar la compra guardada.');selectMode(mode);navigate('plan',null,'replace',view);status(duplicate?'Ya tenías estos datos. Conservamos tus marcas.':'Datos guardados.');
  }
- async function importProbe(raw){const p=await HCSnapshot.parse(raw,validate);const proof={id:p.snapshot_id,received_at:new Date().toISOString()};await tx(['meta'],'readwrite',(t,done,abort)=>req(t.objectStore('meta').put(proof,'mobile_probe'),done,abort));const saved=await tx(['meta'],'readonly',(t,done,abort)=>req(t.objectStore('meta').get('mobile_probe'),done,abort));if(saved?.id!==proof.id)throw Error('No se guardó el ensayo.');navigate('update',null,'replace');status('Ensayo recibido. Tu menú no ha cambiado.');}
+ async function importProbe(raw){return importProbePacket(await HCCompact.parse(raw,validate));}
+ async function importProbePacket(p){const proof={id:p.snapshot_id,received_at:new Date().toISOString()};await tx(['meta'],'readwrite',(t,done,abort)=>req(t.objectStore('meta').put(proof,'mobile_probe'),done,abort));const saved=await tx(['meta'],'readonly',(t,done,abort)=>req(t.objectStore('meta').get('mobile_probe'),done,abort));if(saved?.id!==proof.id)throw Error('No se guardó el ensayo.');navigate('update',null,'replace');status('Ensayo recibido. Tu menú no ha cambiado.');}
  function approximate(id,item){return !!presentations[id]?.[item]?.approximate;}
- root.HCMobile={ownScreens,state,prepare,reload,render:renderMobile,bind,importSnapshot,importProbe,approximate};
+ root.HCMobile={ownScreens,state,prepare,reload,render:renderMobile,bind,importSnapshot,importPacket,importProbe,approximate};
 })(globalThis);

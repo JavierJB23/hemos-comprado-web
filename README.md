@@ -11,3 +11,6 @@ Menú principal y detalle independientes, eliminación por gesto con confirmaci�
 
 ## BLOCK 11 FIX01 — HEMOS COMIDO MÓVIL
 Sobre BUILD01 publicado (e8456fad0bcbd0123ab4e62dfc306205ce62f960). Misma identidad de instalación e IndexedDB v2. Menú, Almacenado y Compra conservados. Compra recupera IMPORTAR LISTA y las listas guardadas. HEMOS ACTUALIZADO permite ESCANEAR QR (HCS1 directo o HCD1 óptico), e importar archivo de respaldo. Ver PROTOCOL_MOBILE_SNAPSHOT.md. No se publican datos ni tokens. La compatibilidad real iOS está pendiente: primero Actions → Publicar Hemos Comprado → Run workflow, main, publish desactivado; tras superar pruebas y autorización expresa, ejecutar con publish activado. Respaldar listas antes, no borrar datos ni reinstalar.
+
+## BLOCK 11 FIX02 — candidato HCM1
+Un único QR de consulta con títulos, stock y compra; sin fichas ni red en HCM1. El Service Worker y la interfaz usan 11-fix02. IndexedDB v2 y manifest permanecen iguales. Las muestras que superan capacidad M no se convierten en varios QR: no hay ruta de red definitiva, solo diagnóstico/recuperación. Workflow publish=false por defecto. Las pruebas nuevas de navegador usan jsQR real y el checkpoint histórico exacto FIX01; requieren ejecución en GitHub. Ver PROTOCOL_MOBILE_COMPACT.md.
