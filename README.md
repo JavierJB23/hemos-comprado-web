@@ -14,3 +14,6 @@ Sobre BUILD01 publicado (e8456fad0bcbd0123ab4e62dfc306205ce62f960). Misma identi
 
 ## BLOCK 11 FIX02 — candidato HCM1
 Un único QR de consulta con títulos, stock y compra; sin fichas ni red en HCM1. El Service Worker y la interfaz usan 11-fix02. IndexedDB v2 y manifest permanecen iguales. Las muestras que superan capacidad M no se convierten en varios QR: no hay ruta de red definitiva, solo diagnóstico/recuperación. Workflow publish=false por defecto. Las pruebas nuevas de navegador usan jsQR real y el checkpoint histórico exacto FIX01; requieren ejecución en GitHub. Ver PROTOCOL_MOBILE_COMPACT.md.
+
+## BLOCK 11 FIX03 — pulido visual final (candidato)
+Cabecera de menú con un único rango completo; sin etiqueta técnica visible. Caché 11-fix03, mismo HCM1 e IndexedDB v2. Validar primero con publish=false.

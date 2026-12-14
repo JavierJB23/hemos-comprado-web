@@ -57,7 +57,7 @@ async function checkCache(){
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Preparación pendiente')),8000))]);
   const worker=navigator.serviceWorker.controller;if(!reg.active||!worker)throw Error('Control offline todavía pendiente.');
   const info=await new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Caché no comprobada'));},4000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};worker.postMessage({type:'HC_CACHE_CHECK'},[channel.port2]);});
-  if(seq===cacheCheckSequence)cacheReady=info.ready===true&&info.font===true&&typeof info.version==='string'&&/^11-fix02(?:-[a-z0-9]+)*$/.test(info.version);
+  if(seq===cacheCheckSequence)cacheReady=info.ready===true&&info.font===true&&typeof info.version==='string'&&/^11-fix03(?:-[a-z0-9]+)*$/.test(info.version);
  }catch{if(seq===cacheCheckSequence)cacheReady=false;}
  if(seq===cacheCheckSequence){cacheChecked=true;updateOffline();}
 }

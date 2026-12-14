@@ -39,10 +39,10 @@
   else todayCard.append(caption('No hay menú guardado para hoy.'));target.append(todayCard);
   for(const mode of modes){const r=modeRecord(mode);const card=btn('',()=>r?(selectMode(mode),navigate('plan',null,'push',view)):navigate('update',null,'push'),'hc-mode');card.append(el('strong',labels[mode]),el('span',HCSnapshot.periods[mode]+' días'),caption(r?range(r.packet):'Aún no recibido'));if(r)card.append(caption(captured(r)));target.append(card);}
  }
- function renderPlan(target){const p=packet();if(!p){target.append(empty());return;}const r=selected(),all=[...new Set(p.plan.slots.map(s=>s.date))].sort(),total=Math.ceil(all.length/7);view.week=Math.min(view.week,total-1);const start=view.week*7,days=all.slice(start,start+7);
-  target.append(btn('← Menús guardados',()=>navigate('menu',null,'replace')),title(labels[r.mode]),context(p),caption(captured(r)));
+ function renderPlan(target){const p=packet();if(!p){target.append(empty());return;}const all=[...new Set(p.plan.slots.map(s=>s.date))].sort(),total=Math.ceil(all.length/7);view.week=Math.min(view.week,total-1);const start=view.week*7,days=all.slice(start,start+7);
+  target.append(btn('← Menús guardados',()=>navigate('menu',null,'replace')),el('h2',range(p),'hc-plan-range'));
   if(total>1){const weeks=el('nav',undefined,'hc-weeks');weeks.setAttribute('aria-label','Semanas del menú');for(let i=0;i<total;i++){const b=btn('Semana '+(i+1),()=>{view.week=i;navigate('plan',null,'replace',view);},view.week===i?'primary':'');b.setAttribute('aria-current',view.week===i?'true':'false');weeks.append(b);}target.append(weeks);}
-  target.append(caption(fmtDate(days[0])+' — '+fmtDate(days.at(-1))));const today=civilToday();if(all.includes(today)&&!days.includes(today))target.append(btn('Ir a hoy',()=>{view.week=Math.floor(all.indexOf(today)/7);navigate('plan',null,'replace',view);}));
+  const today=civilToday();if(all.includes(today)&&!days.includes(today))target.append(btn('Ir a hoy',()=>{view.week=Math.floor(all.indexOf(today)/7);navigate('plan',null,'replace',view);}));
   for(const day of days){const card=box(el('h3',dayLabel(day)),mealPair(p,day,view.week));card.classList.add('hc-postit');if(day===today){card.classList.add('hc-is-today');card.prepend(el('span','HOY','hc-kicker'));}target.append(card);}
  }
  const formatQty=(q,u,approx=false)=>q===null?'No especificado':(approx?'≈ ':'')+q.replace('.',',')+(u?' '+u:'');
