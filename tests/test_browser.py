@@ -52,6 +52,10 @@ def main():
             options={'headless':True,'viewport':{'width':390,'height':844},'is_mobile':True,'has_touch':True,'accept_downloads':True}
             if args.browser=='chromium':options['args']=['--no-sandbox']
             ctx=getattr(pw,args.browser).launch_persistent_context(str(profile),**options);ctx.set_offline(offline);page=ctx.pages[0];page.goto(origin,wait_until='load')
+            # BLOCK 11 starts on Menú; enter Compra before the preserved shopping checks.
+            if page.locator('#mobileTabs').count():
+                wait_until(page, '() => storageReady', timeout=20000)
+                page.locator('#mobileTabs [data-tab=home]').click()
         def write(p,n):
             f=d/n;f.write_text(json.dumps(p,ensure_ascii=False),encoding='utf-8');return f
         def imp(f):page.locator('#file').set_input_files(str(f))
@@ -94,8 +98,8 @@ def main():
             page.evaluate("async()=>{const reg=await navigator.serviceWorker.getRegistration();const name=(await caches.keys()).find(x=>x.startsWith('hc-shopping-'+reg.scope+'-'));const c=await caches.open(name);await c.add(new URL('icon-180.png',location.href));window.dispatchEvent(new Event('pageshow'));}")
             ready();ok('Missing cache resource prevents false offline success')
             # New cache generation: the old page continues working until it closes.
-            sw=site/'sw.js';sw.write_text(sw.read_text().replace("VERSION='04d-fix01-qr2'","VERSION='04d-fix01-qr2-next'"));page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page, "async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=20000);count(1);ctx.close();ctx=None
-            launch();wait_until(page, "async()=>{const reg=await navigator.serviceWorker.getRegistration();return !!navigator.serviceWorker.controller&&(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01-qr2-next')&&!(await caches.keys()).includes('hc-shopping-'+reg.scope+'-04d-fix01-qr2');}",timeout=20000);ready();choose_original();ok('Static update replaces cache without losing lists or marks')
+            sw=site/'sw.js';sw.write_text(sw.read_text().replace("VERSION='11-build01'","VERSION='11-build01-next'"));page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page, "async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=20000);count(1);ctx.close();ctx=None
+            launch();wait_until(page, "async()=>{const reg=await navigator.serviceWorker.getRegistration();return !!navigator.serviceWorker.controller&&(await caches.keys()).includes('hc-shopping-'+reg.scope+'-11-build01-next')&&!(await caches.keys()).includes('hc-shopping-'+reg.scope+'-11-build01');}",timeout=20000);ready();choose_original();ok('Static update replaces cache without losing lists or marks')
             # No network or running origin, and the browser process is actually closed.
             ctx.close();ctx=None;stop();launch(True);ready();choose_original();ok('Offline cold launch after full browser close and origin shutdown')
             mark(1);count(2);mark(0);count(1);page.locator('#hidePurchased').check();expect(page.locator('.product')).to_have_count(2);ok('Offline mark, unmark and hide')

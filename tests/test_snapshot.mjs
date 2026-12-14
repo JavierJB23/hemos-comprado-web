@@ -1,0 +1,13 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {webcrypto} from 'node:crypto';
+const ctx=vm.createContext({crypto:webcrypto,TextEncoder,URL,location:{href:'https://example.invalid/hemos-comprado/'},console});
+vm.runInContext(fs.readFileSync(new URL('../snapshot_protocol.js',import.meta.url),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(new URL('../app.js',import.meta.url),'utf8').replace(/\ninit\(\);\s*$/,'')+'\nglobalThis.hc={validate};',ctx);
+const protocol=ctx.HCSnapshot;let n=0;const ok=s=>{n++;console.log('OK:',s);};
+let weekly;
+for(const [mode,count] of [['weekly',14],['biweekly',28],['monthly',60]]){const raw=fs.readFileSync(new URL('./fixtures/block11/'+mode+'.hcdata.json',import.meta.url),'utf8');const p=await protocol.parse(raw,ctx.hc.validate);assert.equal(p.plan.slots.length,count);assert.equal(p.recipes.length,4);assert(p.recipes.some(x=>x.name.includes('🥩')));assert.equal(protocol.canonical(p),raw);if(mode==='weekly')weekly=p;ok(mode+' exact Python bytes, hashes and legacy payload');}
+const item=weekly.shopping.items.find(i=>i.name.toLowerCase()==='ternera');assert.equal(item.quantity,'500');assert(weekly.shopping_presentation.items[item.item_id].approximate);ok('Windows 600−100=500 g, metadata separate');
+for(const [label,mutate] of [['schema',p=>p.schema_version=2],['date',p=>p.plan.end_date='2026-02-31'],['duplicate slot',p=>p.plan.slots[1]=p.plan.slots[0]],['missing recipe',p=>p.plan.slots[0].recipe_id='f'.repeat(64)],['HTML',p=>p.recipes[0].preparation={format:'html',content:'<img src="https://evil.invalid/x">'}],['CSS URL',p=>p.recipes[0].preparation={format:'html',content:'<p style="background:url(x)">x</p>'}],['negative quantity',p=>p.pantry[0].required='-1'],['extra approximation',p=>p.shopping_presentation.items['f'.repeat(64)]={approximate:true}]]){const p=structuredClone(weekly);mutate(p);p.snapshot_id=await protocol.hash(protocol.logical(p));delete p.integrity;p.integrity=await protocol.hash(p);await assert.rejects(protocol.validate(p,ctx.hc.validate));ok('reject '+label+' even with recomputed hashes');}
+const p=structuredClone(weekly);p.recipes[0].name='Changed';await assert.rejects(protocol.validate(p,ctx.hc.validate));ok('reject corruption');
+await assert.rejects(protocol.parse(protocol.canonical(weekly).replace('"format":','"format":"x","format":'),ctx.hc.validate));ok('reject duplicate keys');
+assert.throws(()=>protocol.htmlTokens('<p onclick="alert(1)">x</p>'));assert.throws(()=>protocol.htmlTokens('<svg></svg>'));assert.throws(()=>protocol.htmlTokens('<p><b>x</p>'));ok('strict passive HTML');
+console.log(n+' snapshot cross-language checks passed.');
