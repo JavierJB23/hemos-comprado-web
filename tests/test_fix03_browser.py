@@ -1,4 +1,4 @@
-"""FIX03-derived visual regression on BLOCK12, using unmodified FIX02 assets."""
+"""FIX03-derived visual regression on BLOCK13, using unmodified FIX02 assets."""
 import argparse, functools, json, shutil, tempfile, threading
 from datetime import date
 from pathlib import Path
@@ -43,8 +43,8 @@ def main():
             mark_weekly(page);before=stored(page);assert len(before['snapshots'])==3;assert len(before['lists'])==3;assert any(r['checked'] and r['hide'] for r in before['lists'])
             for name,data in candidate.items():(site/name).write_bytes(data)
             page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();}');wait_until(page,"async()=>!!(await navigator.serviceWorker.getRegistration()).waiting",timeout=20000);ctx.close();ctx=None
-            page=launch();assert_worker(page,'12-build01','11-fix02');assert page.evaluate('()=>db.version')==2;assert stored(page)==before
-            ok('Exact FIX02 to BLOCK12 worker upgrade preserves all compact modes, lists, marks and presentations')
+            page=launch();assert_worker(page,'13-build01','11-fix02');assert page.evaluate('()=>db.version')==2;assert stored(page)==before
+            ok('Exact FIX02 to BLOCK13 worker upgrade preserves all compact modes, lists, marks and presentations')
             modes=['weekly','biweekly','monthly'];plans={r['mode']:r['packet']['plan'] for r in before['snapshots']}
             for width in (320,390):
                 page.set_viewport_size({'width':width,'height':844})
@@ -63,9 +63,9 @@ def main():
             ok('One full range only, all week pages and non-clickable meals at 320/390 px')
             page.locator('#mobileTabs [data-tab=home]').click();page.locator('footer summary').click();expect(page.locator('#persist')).to_be_visible();expect(page.locator('#homeFile')).to_be_visible();assert 'versión 11' not in page.locator('footer').inner_text().lower();assert 'FIX03' not in page.locator('footer').inner_text();expect(page.locator('#importButton')).to_be_visible();expect(page.locator('#purchaseContext')).to_have_count(0)
             ok('No visible version; storage/file recovery and purchase homepage retained')
-            ctx.close();ctx=None;stop();page=launch(True);assert_worker(page,'12-build01');assert stored(page)==before;page.locator('#mobileTabs [data-tab=home]').click();page.locator('.choice').filter(has_text='16/12/2026 — 22/12/2026').click();expect(page.locator('#count')).to_contain_text('1 de');expect(page.locator('#hidePurchased')).to_be_checked();page.locator('#hidePurchased').uncheck();page.locator('.product:not(.checked)').first.locator('.name').click();expect(page.locator('#count')).to_contain_text('2 de');ctx.close();ctx=None
+            ctx.close();ctx=None;stop();page=launch(True);assert_worker(page,'13-build01');assert stored(page)==before;page.locator('#mobileTabs [data-tab=home]').click();page.locator('.choice').filter(has_text='16/12/2026 — 22/12/2026').click();expect(page.locator('#count')).to_contain_text('1 de');expect(page.locator('#hidePurchased')).to_be_checked();page.locator('#hidePurchased').uncheck();page.locator('.product:not(.checked)').first.locator('.name').click();expect(page.locator('#count')).to_contain_text('2 de');ctx.close();ctx=None
             page=launch(True);page.locator('#mobileTabs [data-tab=home]').click();page.locator('.choice').filter(has_text='16/12/2026 — 22/12/2026').click();expect(page.locator('#count')).to_contain_text('2 de');expect(page.locator('#hidePurchased')).not_to_be_checked();assert store(page,'snapshots')==before['snapshots'];ok('Cold offline reopen after migration, marks editable and durable, all menus intact')
-            print(f'{checks} FIX03-derived browser checks passed on BLOCK12; desktop only.',flush=True)
+            print(f'{checks} FIX03-derived browser checks passed on BLOCK13; desktop only.',flush=True)
         finally:
             if ctx:ctx.close()
             stop()

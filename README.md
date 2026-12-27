@@ -20,3 +20,7 @@ Cabecera de menú con un único rango completo; sin etiqueta técnica visible. C
 
 ## BLOCK 12 BUILD01 — candidato
 Tres pestañas; en HEMOS ALMACENADO, raciones de solo consulta y bloque de ingredientes consecutivo. HCM1 v2 compacto y lectura de HCM1 v1, mismo transporte y límite. Conserva IndexedDB v2, el manifiesto y marcas de compra. Actualizar primero la PWA: workflow publish=false para validar, publish=true solo cuando se autorice. Cerrar y reabrir conectada, sin borrar datos ni reinstalar. El identificador de caché es 12-build01 (interno, no se muestra en interfaz). Probar con ambos PC actualizados y QR en iPhone físico.
+
+
+## BLOCK 13 BUILD01 — HEMOS COMIDO MÓVIL
+Mantener el mismo repositorio/origen y app instalada. Copiar REPLACEMENT_FILES sobre la raíz, también .github/workflows/pages.yml, sin borrar datos ni archivos. Actions > Publicar Hemos Comprado > Run workflow, main, publish desactivado; comprobar todos los tests. Solo con autorización expresa repetir con publish activado. Cerrar y reabrir ambas PWA conectadas hasta que Opciones muestre 13-build01. Mantener respaldos de las listas importantes, no reinstalar ni limpiar Safari/IndexedDB. Escanear los HCM1 v3 emitidos por PC: Menú, Almacenado (raciones 0/1/2 e ingredientes) y Compra. Solo lectura; no se transfiere el inventario privado ni se modifica el freezer. QR v1/v2 y JSON antiguos conservan significado; los v3 requieren PWA nueva. Probar escaneo real, consulta offline y persistencia en cada iPhone. No publicar desde Diseño ni declarar STABLE.
