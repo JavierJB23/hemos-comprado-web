@@ -7,3 +7,12 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom))}header{position:rel
 
 /* FIX03: single complete plan heading; wraps on narrow displays. */
 .hc-plan-range{font-size:clamp(20px,5.5vw,27px);font-weight:850;line-height:1.25;text-align:center;color:var(--olive);margin:14px 0 16px;overflow-wrap:anywhere;white-space:normal}
+
+/* BLOCK 12: read-only prepared meals, separate from ingredient quantities. */
+.hc-rations-block,.hc-ingredients-block{margin-block:12px;padding:14px;min-width:0}
+.hc-rations-block h2,.hc-ingredients-block h2{font-size:clamp(16px,4.2vw,20px);overflow-wrap:anywhere;margin:0 0 10px}
+.hc-ration-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(126,120,99,.22)}
+.hc-ration-row p{margin:4px 0;overflow-wrap:anywhere}
+.hc-ration-state{padding:5px 10px;border-radius:12px;font-weight:800;font-size:13px;white-space:nowrap}
+.hc-ration-yes{background:#e2ead7;color:#35482b}.hc-ration-no{background:#eee7dd;color:#605747}
+.hc-ingredients-block .hc-card{min-width:0;max-width:100%;overflow-wrap:anywhere}

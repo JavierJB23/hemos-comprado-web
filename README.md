@@ -17,3 +17,6 @@ Un único QR de consulta con títulos, stock y compra; sin fichas ni red en HCM1
 
 ## BLOCK 11 FIX03 — pulido visual final (candidato)
 Cabecera de menú con un único rango completo; sin etiqueta técnica visible. Caché 11-fix03, mismo HCM1 e IndexedDB v2. Validar primero con publish=false.
+
+## BLOCK 12 BUILD01 — candidato
+Tres pestañas; en HEMOS ALMACENADO, raciones de solo consulta y bloque de ingredientes consecutivo. HCM1 v2 compacto y lectura de HCM1 v1, mismo transporte y límite. Conserva IndexedDB v2, el manifiesto y marcas de compra. Actualizar primero la PWA: workflow publish=false para validar, publish=true solo cuando se autorice. Cerrar y reabrir conectada, sin borrar datos ni reinstalar. El identificador de caché es 12-build01 (interno, no se muestra en interfaz). Probar con ambos PC actualizados y QR en iPhone físico.

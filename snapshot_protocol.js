@@ -11,6 +11,7 @@
  const qty=v=>v===null||typeof v==='string'&&/^\d{1,40}(?:\.\d{1,40})?$/.test(v);
  const dateOK=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  const timeOK=s=>typeof s==='string'&&s.length<=40&&/(?:Z|[+-]\d\d:\d\d)$/.test(s)&&!isNaN(Date.parse(s));
+ function validateRations(mask,count){must(typeof mask==="string"&&mask.length===Math.ceil(count/4)&&!/[^0-9a-f]/.test(mask)&&(! (count%4)||parseInt(mask.at(-1),16)<2**(count%4)));return mask;}
  const logical=p=>({format:p.format,schema_version:p.schema_version,catalog_version:p.catalog_version,plan:p.plan,recipes:p.recipes,pantry:p.pantry,shopping:Object.fromEntries(Object.entries(p.shopping).filter(([k])=>k!=='created_at')),shopping_presentation:p.shopping_presentation});
  const allowed=new Set('p div span b strong i em u br ol ul li h1 h2 h3 h4 h5 h6 pre'.split(' '));
  const alignment=/^(left|right|center|justify)$/;
@@ -48,9 +49,10 @@
  async function validate(p,validateLegacy){
   fields(p,'format schema_version catalog_version source captured_at plan recipes pantry shopping shopping_presentation snapshot_id integrity');must(p.format==='HC-MOBILE-SNAPSHOT'&&p.schema_version===1&&Number.isInteger(p.catalog_version)&&p.catalog_version>=1&&p.catalog_version<=999,'Versión de datos incompatible.');
   fields(p.source,'id label');must(hex(p.source.id)&&text(p.source.label,100,false,true)&&timeOK(p.captured_at)&&hex(p.snapshot_id)&&hex(p.integrity));
-  const plan=p.plan;fields(plan,'plan_id period_type start_date end_date slots');const days=periods[plan.period_type];must(Object.hasOwn(periods,plan.period_type)&&hex(plan.plan_id)&&dateOK(plan.start_date)&&dateOK(plan.end_date)&&(Date.parse(plan.end_date)-Date.parse(plan.start_date))/86400000===days-1);
+  const plan=p.plan;fields(plan,'plan_id period_type start_date end_date slots'+(Object.hasOwn(plan,'rations')?' rations':''));const days=periods[plan.period_type];must(Object.hasOwn(periods,plan.period_type)&&hex(plan.plan_id)&&dateOK(plan.start_date)&&dateOK(plan.end_date)&&(Date.parse(plan.end_date)-Date.parse(plan.start_date))/86400000===days-1);
   must(Array.isArray(p.recipes)&&p.recipes.length>=1&&p.recipes.length<=60);const recipes=new Map();
   for(const r of p.recipes){fields(r,'id name category kcal ingredients preparation');must(hex(r.id)&&!recipes.has(r.id)&&text(r.name,500,false,true)&&['COMIDA','CENA','COMIDA Y CENA'].includes(r.category)&&qty(r.kcal)&&Array.isArray(r.ingredients)&&r.ingredients.length<=500);for(const i of r.ingredients){fields(i,'name quantity unit raw_text parse_status');must(text(i.name,500,false,true)&&qty(i.quantity)&&text(i.unit,100,true)&&text(i.raw_text,4000)&&text(i.parse_status,100));}fields(r.preparation,'format content');must(['plain','html'].includes(r.preparation.format)&&text(r.preparation.content,250000));if(r.preparation.format==='html')htmlTokens(r.preparation.content);recipes.set(r.id,r);}
+  if(Object.hasOwn(plan,'rations'))validateRations(plan.rations,days*2);
   must(Array.isArray(plan.slots)&&plan.slots.length===days*2);const slots=new Set(),perday=new Set(),used=new Set();for(const s of plan.slots){fields(s,'date meal recipe_id locked');must(dateOK(s.date)&&s.date>=plan.start_date&&s.date<=plan.end_date&&['COMIDA','CENA'].includes(s.meal)&&typeof s.locked==='boolean'&&hex(s.recipe_id)&&recipes.has(s.recipe_id)&&[s.meal,'COMIDA Y CENA'].includes(recipes.get(s.recipe_id).category));const k=s.date+'|'+s.meal,d=s.date+'|'+s.recipe_id;must(!slots.has(k)&&!perday.has(d));slots.add(k);perday.add(d);used.add(s.recipe_id);}must(used.size===recipes.size);
   must(Array.isArray(p.pantry)&&p.pantry.length<=4000);const seen=new Set();for(const r of p.pantry){fields(r,'id group name kind required available unit dimension have approximate stock_approximate review_required missing detail');must(hex(r.id)&&hex(r.group)&&!seen.has(r.id)&&text(r.name,500,false,true)&&['QUANTIFIED','PANTRY','UNQUANTIFIED'].includes(r.kind)&&text(r.unit,100,true)&&text(r.dimension,200,true)&&['required','available','missing'].every(k=>qty(r[k]))&&['approximate','stock_approximate','review_required'].every(k=>typeof r[k]==='boolean')&&(r.have===null||typeof r.have==='boolean')&&text(r.detail,4000,true));seen.add(r.id);if(r.kind==='QUANTIFIED')must(r.required!==null&&r.have===null&&(r.available!==null||r.review_required));else must(r.required===null&&r.available===null&&r.missing===null);if(r.review_required)must(r.missing===null&&r.available===null);}
   must(typeof validateLegacy==='function');must(new TextEncoder().encode(canonical(p.shopping)).length<=2*1024*1024);await validateLegacy(p.shopping);for(const k of ['plan_id','period_type','start_date','end_date'])must(p.shopping[k]===plan[k]);
@@ -61,5 +63,5 @@
   // Native JSON.parse discards duplicate keys. Require the exact canonical wire bytes for snapshots.
   must(canonical(p)===raw,'Formato de archivo no canónico o campos duplicados.');return validate(p,validateLegacy);
  }
- root.HCSnapshot={MAX_BYTES,periods,canonical,hash,logical,validate,parse,renderNote,htmlTokens};
+ root.HCSnapshot={validateRations,MAX_BYTES,periods,canonical,hash,logical,validate,parse,renderNote,htmlTokens};
 })(globalThis);
