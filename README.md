@@ -1,3 +1,7 @@
+# BLOCK 13 FIX01 — móvil
+Aplicar REPLACEMENT_FILES sobre BLOCK13 BUILD01, incluidas rutas .github. Mantener el origen Pages, IndexedDB y app instalada. Actions > Publicar Hemos Comprado > Run workflow, main, publish desactivado; verificar todos los tests y solo tras autorización expresa publicar. Cerrar y reabrir conectados; nueva caché 13-fix01. HCM1 v4 y JSON nuevos representan 0–10. V1/v2/v3 y JSON históricos siguen funcionando. No reinstalar ni borrar el almacenamiento. Los tres menús y consulta offline permanecen. Probar ambos teléfonos antes de STABLE.
+Documentación histórica:
+
 # Hemos Comprado · aplicación web estática (BLOCK 04D FIX01 · QR único)
 
 Este repositorio es independiente del programa Windows. Contiene únicamente interfaz pública, iconos autorizados, código de caché y pruebas con datos sintéticos. No subir recetas, listas, tokens, archivos privados, SQLite ni el proyecto Windows. La fuente Nunito Sans se descarga desde su proyecto oficial durante el workflow; su licencia está incluida.

@@ -1,0 +1,2390 @@
+[
+  {
+    "mode": "weekly",
+    "packet": {
+      "format": "HC-MOBILE-SNAPSHOT",
+      "schema_version": 1,
+      "catalog_version": 3,
+      "source": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "0b5a404657c56439f4ea7aeeb2122d78acd1c1b0bbb89be13ba25cb7f1dde7ac",
+        "period_type": "weekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-07",
+        "rations_v4": "0123456789a012",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          }
+        ]
+      },
+      "recipes": [
+        {
+          "id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+          "name": "Fajitas de pollo",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "300",
+              "unit": "g",
+              "raw_text": "Pollo: 300 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Cebolla",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Cebolla: 1 unidad",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Pimiento rojo: 1 unidad",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        },
+        {
+          "id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+          "name": "Pechugas de pollo con pimientos",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "200",
+              "unit": "g",
+              "raw_text": "Pollo: 200 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "2",
+              "unit": "unidades",
+              "raw_text": "Pimiento rojo: 2 unidades",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        }
+      ],
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "1.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "1.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "4.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "4.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "750",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "750",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "0b5a404657c56439f4ea7aeeb2122d78acd1c1b0bbb89be13ba25cb7f1dde7ac",
+        "period_type": "weekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-07",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "1.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "4.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "750",
+            "unit": "g",
+            "detail": null
+          }
+        ],
+        "list_id": "4a54a1df11fb2463da8775846d9937d11d055b2e2225bb34b402e73a08967647",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "90886cfbbf39ee2dd5751a5c92aace6fd0855218ff5da13510c67290d5b529cb",
+      "integrity": "b45f836a0b8e7d4d266cf551472fe1494bce5dc6904e56f77eb36b286bb5bf8c"
+    },
+    "wire": [
+      4,
+      false,
+      0,
+      "2027-01-01",
+      "C1pARlfFZDn06nrushIteKzRwbC7uJvhO6Jct_Hd56w",
+      "2026-12-14T10:00:00+00:00",
+      "Este PC",
+      [
+        "Fajitas de pollo",
+        "Pechugas de pollo con pimientos"
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        "Cebolla",
+        "Pimiento rojo",
+        "Pollo"
+      ],
+      [
+        null,
+        "unidades",
+        "g"
+      ],
+      [
+        null,
+        "count",
+        "mass"
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          "1.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          1,
+          0,
+          "4.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          2,
+          0,
+          "750",
+          "0",
+          2,
+          2,
+          null,
+          0,
+          0,
+          null
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "0123456789a012",
+      "O08NhgjjG9zFfqwvUCNilwSeIO-3NTChNFHC_CsM1yA"
+    ],
+    "frame": "HCM1:SMRVYRD3F1+EEML*.111KICHDU5PTRJFWN9K7846DJ VG.-MK:3N01000000KB0*$F6O9WOO-S1.M5A7MV8L5%UIWN2UD-66K648%5L31$-6:*AA%CB*KB7OH:6GPF1.6UGE BUO/4.6KX$GGMI2C0O:U65J3S94HO3DC 4B5LVK:B 5A*L3+5I5OV-2KCJ3ZY6PNA$T1OGD-$3QE8QNGF/GKYUM4TX53GTKX7S/OH0TG *K WSV/IWTHVDL/DE6LTRH57G532DU:PQ.R7$P+O5GR3% FU$E893WFIRX45-VE9I-$5BFT31SEWL8B77.KX$DZBKO:61926XE3GH6F3B1FT8DTZ6O+8M06A0S1 TS20EJ3YKHU6C4:A1KO%$U6U4KFW7BFI 4OITX5PVJV+JNJWOPMRINFD9GVAM:-0X Q-21EKQD:KYT4X.IG SYQ3MDSEVQT:9/0R6IPE-QXU4W:J2OUU9MSFF%.3V7BG20RFB7LAV5000",
+    "expected": {
+      "format": "HC-MOBILE-CONSULTATION",
+      "schema_version": 1,
+      "demo": false,
+      "source": {
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "0b5a404657c56439f4ea7aeeb2122d78acd1c1b0bbb89be13ba25cb7f1dde7ac",
+        "period_type": "weekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-07",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          }
+        ],
+        "rations_v4": "0123456789a012"
+      },
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "1.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "1.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "4.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "4.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "750",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "750",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "0b5a404657c56439f4ea7aeeb2122d78acd1c1b0bbb89be13ba25cb7f1dde7ac",
+        "period_type": "weekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-07",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "1.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "4.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "750",
+            "unit": "g",
+            "detail": null
+          }
+        ],
+        "list_id": "4a54a1df11fb2463da8775846d9937d11d055b2e2225bb34b402e73a08967647",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "3b4f0d8608e31bdcc57eac2f50236297049e20efb73530a13451c2fc2b0cd720"
+    },
+    "chars": 508,
+    "png": "weekly.png"
+  },
+  {
+    "mode": "biweekly",
+    "packet": {
+      "format": "HC-MOBILE-SNAPSHOT",
+      "schema_version": 1,
+      "catalog_version": 3,
+      "source": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "cb1e483d75b50ca93eb4bb50ab1c4c1b518da573d794fdce6c2c1dc6236da95c",
+        "period_type": "biweekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-14",
+        "rations_v4": "0123456789a0123456789a012345",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          }
+        ]
+      },
+      "recipes": [
+        {
+          "id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+          "name": "Fajitas de pollo",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "300",
+              "unit": "g",
+              "raw_text": "Pollo: 300 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Cebolla",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Cebolla: 1 unidad",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Pimiento rojo: 1 unidad",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        },
+        {
+          "id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+          "name": "Pechugas de pollo con pimientos",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "200",
+              "unit": "g",
+              "raw_text": "Pollo: 200 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "2",
+              "unit": "unidades",
+              "raw_text": "Pimiento rojo: 2 unidades",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        }
+      ],
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "2.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "2.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "6.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "6.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "1150",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "1150",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "cb1e483d75b50ca93eb4bb50ab1c4c1b518da573d794fdce6c2c1dc6236da95c",
+        "period_type": "biweekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-14",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "2.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "6.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "1.15",
+            "unit": "kg",
+            "detail": null
+          }
+        ],
+        "list_id": "2ca066d7dbbbbe6c7da44b88e522677c6fcff6556dc0d6bee1cd0ae11e920161",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "68dff3c77f916a7651569ab71fbe34934bc4260fc5e9c94c3f22e624459faaad",
+      "integrity": "644149594798ab2f6c1f2c0c1baf6b2ad3ba2bc52086335a713ddf8e89bb3eb1"
+    },
+    "wire": [
+      4,
+      false,
+      1,
+      "2027-01-01",
+      "yx5IPXW1DKk-tLtQqxxMG1GNpXPXlP3ObCwdxiNtqVw",
+      "2026-12-14T10:00:00+00:00",
+      "Este PC",
+      [
+        "Fajitas de pollo",
+        "Pechugas de pollo con pimientos"
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        "Cebolla",
+        "Pimiento rojo",
+        "Pollo"
+      ],
+      [
+        null,
+        "unidades",
+        "g",
+        "kg"
+      ],
+      [
+        null,
+        "count",
+        "mass"
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          "2.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          1,
+          0,
+          "6.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          2,
+          0,
+          "1150",
+          "0",
+          2,
+          2,
+          null,
+          0,
+          0,
+          null
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          6,
+          "1.15",
+          3
+        ]
+      ],
+      "0123456789a0123456789a012345",
+      "hSxY9znuyiDWL6cUpEYkK4O4RZILb0zG52jXy2tqNzA"
+    ],
+    "frame": "HCM1:S$KCGL$+SA/1XD79DWX-BHMCKG45DMM/3Q25:P87QHW$H1%7K:3N01000000KB0-*JEXR:KGT62QU2S7M5+P%D1U$V-BL1.81*U.7RPFM2-AXN08N9 AO4YOF-U/%4YBD+PM SE0VB*7UF3B%Q2 74MJO/YP-49JQ1/%IBIU*A515H*PB0/UU4OG1EMER0CT7.3G:F*RM+R3RE5N$TJWU7V9Q4D+FM*EF81G/RDL66%DNAJKI0TXCGPLS/.DBV5KL5Y.A5W42.8*9MW*E9UVLDBF0JOHFTRH4QL*B0:XDROTQ2G3$E-:81GD:%LFXJLJB+NRY%TOYVRTIRE9-BK:WS0.8E44L 8% B/CA..A0PJ6*J  PUVE ZD.D3FLK/L8 O6ZG3GUH3VJ.YVLL4PW1BVPXT8D-T0JTM/H R6B66MD3K69DSJ/C0PLQCWBJ+EQ2JIJ9BKN0DL50UUHBU S:YEH%G$FF11NHF7ZETTZCHMB6RA-W29FS++UPYFV1H+O7OJ55.4HB000",
+    "expected": {
+      "format": "HC-MOBILE-CONSULTATION",
+      "schema_version": 1,
+      "demo": false,
+      "source": {
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "cb1e483d75b50ca93eb4bb50ab1c4c1b518da573d794fdce6c2c1dc6236da95c",
+        "period_type": "biweekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-14",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          }
+        ],
+        "rations_v4": "0123456789a0123456789a012345"
+      },
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "2.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "2.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "6.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "6.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "1150",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "1150",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "cb1e483d75b50ca93eb4bb50ab1c4c1b518da573d794fdce6c2c1dc6236da95c",
+        "period_type": "biweekly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-14",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "2.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "6.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "1.15",
+            "unit": "kg",
+            "detail": null
+          }
+        ],
+        "list_id": "2ca066d7dbbbbe6c7da44b88e522677c6fcff6556dc0d6bee1cd0ae11e920161",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "852c58f739eeca20d62fa714a446242b83b845920b6f4cc6e768d7cb6b6a3730"
+    },
+    "chars": 529,
+    "png": "biweekly.png"
+  },
+  {
+    "mode": "monthly",
+    "packet": {
+      "format": "HC-MOBILE-SNAPSHOT",
+      "schema_version": 1,
+      "catalog_version": 3,
+      "source": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "e9daccb4920c1213716dd90510b8770fe49c47c8ebe8aaa91000b08171b33bcb",
+        "period_type": "monthly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-30",
+        "rations_v4": "0123456789a0123456789a0123456789a0123456789a0123456789a01234",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-15",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-15",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-16",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-16",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-17",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-17",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-18",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-18",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-19",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-19",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-20",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-20",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-21",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-21",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-22",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-22",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-23",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-23",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-24",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-24",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-25",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-25",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-26",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-26",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-27",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-27",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-28",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-28",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-29",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-29",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          },
+          {
+            "date": "2027-01-30",
+            "meal": "COMIDA",
+            "recipe_id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+            "locked": false
+          },
+          {
+            "date": "2027-01-30",
+            "meal": "CENA",
+            "recipe_id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+            "locked": false
+          }
+        ]
+      },
+      "recipes": [
+        {
+          "id": "93b109d65d4427bdd38335d38089f91e14f7f8f036a58dc7f3e0542f8f02e83f",
+          "name": "Fajitas de pollo",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "300",
+              "unit": "g",
+              "raw_text": "Pollo: 300 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Cebolla",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Cebolla: 1 unidad",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "1",
+              "unit": "unidad",
+              "raw_text": "Pimiento rojo: 1 unidad",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        },
+        {
+          "id": "ac257af24e3ae76b04fb809048e26019b6a569ffc36578d3d1015ad77003d4f2",
+          "name": "Pechugas de pollo con pimientos",
+          "category": "COMIDA Y CENA",
+          "kcal": null,
+          "ingredients": [
+            {
+              "name": "Pollo",
+              "quantity": "200",
+              "unit": "g",
+              "raw_text": "Pollo: 200 g",
+              "parse_status": "OK"
+            },
+            {
+              "name": "Pimiento rojo",
+              "quantity": "2",
+              "unit": "unidades",
+              "raw_text": "Pimiento rojo: 2 unidades",
+              "parse_status": "OK"
+            }
+          ],
+          "preparation": {
+            "format": "plain",
+            "content": ""
+          }
+        }
+      ],
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "4.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "4.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "13.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "13.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "2250",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "2250",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "e9daccb4920c1213716dd90510b8770fe49c47c8ebe8aaa91000b08171b33bcb",
+        "period_type": "monthly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-30",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "4.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "13.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "2.25",
+            "unit": "kg",
+            "detail": null
+          }
+        ],
+        "list_id": "d6c2cd0bfdf608ce5e50210338540d362e9fbab119512fc7fbab88d645c84f30",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "4013171b900ea459763fbcda56e2711686455142f5e8c8cc16e5f0bb19f22514",
+      "integrity": "1c4658534471338262fea74a0c9a3179c65a4a57c3c2ef849ea272280df24801"
+    },
+    "wire": [
+      4,
+      false,
+      2,
+      "2027-01-01",
+      "6drMtJIMEhNxbdkFELh3D-ScR8jr6KqpEACwgXGzO8s",
+      "2026-12-14T10:00:00+00:00",
+      "Este PC",
+      [
+        "Fajitas de pollo",
+        "Pechugas de pollo con pimientos"
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        "Cebolla",
+        "Pimiento rojo",
+        "Pollo"
+      ],
+      [
+        null,
+        "unidades",
+        "g",
+        "kg"
+      ],
+      [
+        null,
+        "count",
+        "mass"
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          "4.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          1,
+          0,
+          "13.5",
+          "0",
+          1,
+          1,
+          null,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          2,
+          0,
+          "2250",
+          "0",
+          2,
+          2,
+          null,
+          0,
+          0,
+          null
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          6,
+          "2.25",
+          3
+        ]
+      ],
+      "0123456789a0123456789a0123456789a0123456789a0123456789a01234",
+      "bmHhwzThKi2ERpwJrvuajF0fnWQXyHnqEaqVDbcntTA"
+    ],
+    "frame": "HCM1:8N3W:D7C1 NSH-A8MV6LGV4JHNA1W0S2I1G02$E+OGXCK8A7K:3N01000000KB0M.O-KPWOOT624.II9RIFPL$2T1EHG8DZI9LA7E4H 1LLCKAII94XZQJ:UPWNNXPBIAW.QA+3**N-$NE.LMBV-RL +C3D63SVLJKD11W17W*2%*THOS*5FL:FHCJ0ANWW6C:3K.Q3:LLPV3-UESKARR$9K0-0NSQM1M1HJK:TJW41W84.GNAAYRT2631B2%NBFMS0UQGPRJ%G6$2U+AN ETNGG-H*0TJDKS-85+S-AIJEA-Y34E2JMUA330*83KSX058BFZ73Z A/MDMMJG8C1TJP53TE6BEF2$QFH4QQ8ZXA:LHI+6OWP//LTGGUWI/XNQ489%5.A8OVA+%AQINGQKGAUZ0LWWH6$SK OV:FE7Q+HSEQR2*TFO8%LORZ2DA2M*P2Y3M28+*S  1+2LL4A/7U/2IRB1M-AV17Y-BQ0K*EP5*7FYDX4L8KT3 S6ER*WCC*3P/RB-Q+JMKTD000",
+    "expected": {
+      "format": "HC-MOBILE-CONSULTATION",
+      "schema_version": 1,
+      "demo": false,
+      "source": {
+        "label": "Este PC"
+      },
+      "captured_at": "2026-12-14T10:00:00+00:00",
+      "plan": {
+        "plan_id": "e9daccb4920c1213716dd90510b8770fe49c47c8ebe8aaa91000b08171b33bcb",
+        "period_type": "monthly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-30",
+        "slots": [
+          {
+            "date": "2027-01-01",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-01",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-02",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-03",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-04",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-05",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-06",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-07",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-08",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-09",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-10",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-11",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-12",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-13",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-14",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-15",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-15",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-16",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-16",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-17",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-17",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-18",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-18",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-19",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-19",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-20",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-20",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-21",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-21",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-22",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-22",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-23",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-23",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-24",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-24",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-25",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-25",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-26",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-26",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-27",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-27",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-28",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-28",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-29",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-29",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          },
+          {
+            "date": "2027-01-30",
+            "meal": "COMIDA",
+            "title": "Fajitas de pollo"
+          },
+          {
+            "date": "2027-01-30",
+            "meal": "CENA",
+            "title": "Pechugas de pollo con pimientos"
+          }
+        ],
+        "rations_v4": "0123456789a0123456789a0123456789a0123456789a0123456789a01234"
+      },
+      "pantry": [
+        {
+          "id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+          "group": "1d313f4274b9beab3194c1f727b4c715e6eed5235d26b6b636dfb1298824fcd3",
+          "name": "Cebolla",
+          "kind": "QUANTIFIED",
+          "required": "4.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "4.5",
+          "detail": null
+        },
+        {
+          "id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+          "group": "15ceefd6a48d44d0720d043dc32b70ed1e638603b33ace31805fce203c1e309e",
+          "name": "Pimiento rojo",
+          "kind": "QUANTIFIED",
+          "required": "13.5",
+          "available": "0",
+          "unit": "unidades",
+          "dimension": "count",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "13.5",
+          "detail": null
+        },
+        {
+          "id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+          "group": "f8dc51703360448499548a9b35fbc57fc41821c76d3b29ae2fae9e053e11d88b",
+          "name": "Pollo",
+          "kind": "QUANTIFIED",
+          "required": "2250",
+          "available": "0",
+          "unit": "g",
+          "dimension": "mass",
+          "have": null,
+          "approximate": false,
+          "stock_approximate": false,
+          "review_required": false,
+          "missing": "2250",
+          "detail": null
+        }
+      ],
+      "shopping": {
+        "schema_version": 1,
+        "plan_id": "e9daccb4920c1213716dd90510b8770fe49c47c8ebe8aaa91000b08171b33bcb",
+        "period_type": "monthly",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-30",
+        "items": [
+          {
+            "item_id": "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989",
+            "name": "Cebolla",
+            "quantity": "4.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8",
+            "name": "Pimiento rojo",
+            "quantity": "13.5",
+            "unit": "unidades",
+            "detail": null
+          },
+          {
+            "item_id": "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada",
+            "name": "Pollo",
+            "quantity": "2.25",
+            "unit": "kg",
+            "detail": null
+          }
+        ],
+        "list_id": "d6c2cd0bfdf608ce5e50210338540d362e9fbab119512fc7fbab88d645c84f30",
+        "created_at": "2026-12-14T10:00:00+00:00"
+      },
+      "shopping_presentation": {
+        "version": 1,
+        "items": {
+          "72a380777061f7ff9ac32591d255c51e058f9c33fccf040767cb397f4c58e989": {
+            "approximate": false
+          },
+          "4c32e61bb35366d8e208e6c4a44274b7c35438ff15e59f9956e381b91864a7d8": {
+            "approximate": false
+          },
+          "1480db0e0d47132d809aa2b5f881a5fc3440f95de693c9f07aa4d7a5d75d5ada": {
+            "approximate": false
+          }
+        }
+      },
+      "snapshot_id": "6e61e1c334e12a2d84469c09aefb9a8c5d1f9d6417c879ea11aa950db727b530"
+    },
+    "chars": 536,
+    "png": "monthly.png"
+  }
+]

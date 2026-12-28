@@ -16,12 +16,13 @@
  function derivedKey(name,kind,dimension){let k=name.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'');if(/[^\x00-\x7f]/.test(k)||/[\x00-\x08\x0e-\x1f]/.test(k))return null;k=k.replace(/[ \t\r\n\f\v]+/g,' ').replace(/^ +| +$/g,'');if(!k)return null;return kind==='QUANTIFIED'?(typeof dimension==='string'?'ingredient:'+k+':'+dimension:null):(kind==='PANTRY'?'pantry:':'raw:')+k;}
  async function expand(w,validateLegacy){
   must(Array.isArray(w)&&(w.length===15||w.length===16));const [ver,demo,m,start,shortId,stamp,label,titles,slots,names,units,dims,rows,buy]=w;const expectedId=w.at(-1);
-  must([1,2,3].includes(ver)&&w.length===(ver===1?15:16)&&typeof demo==='boolean');const mode=at(modes,m),days=HCSnapshot.periods[mode];must(dateOK(start));const end=day(start,days-1),pid=longHash(shortId);
+  must([1,2,3,4].includes(ver)&&w.length===(ver===1?15:16)&&typeof demo==='boolean');const mode=at(modes,m),days=HCSnapshot.periods[mode];must(dateOK(start));const end=day(start,days-1),pid=longHash(shortId);
   must(typeof stamp==='string'&&stamp.length<=40&&/(?:Z|[+-]\d\d:\d\d)$/.test(stamp)&&!isNaN(Date.parse(stamp))&&text(label,100,false,true));
   dictionary(titles,500,60,false);dictionary(names,500,6000,false);dictionary(units,100,6001,true);dictionary(dims,200,4001,true);
   must(Array.isArray(slots)&&slots.length===2*days);const plan={plan_id:pid,period_type:mode,start_date:start,end_date:end,slots:slots.map((s,i)=>({date:day(start,Math.floor(i/2)),meal:i%2?'CENA':'COMIDA',title:at(titles,s)}))};must(new Set(slots).size===titles.length);
   if(ver===2)plan.rations=HCSnapshot.validateRations(w[14],days*2);
   if(ver===3)plan.rations_used=HCSnapshot.validateRationsUsed(w[14],days*2);
+  if(ver===4)plan.rations_v4=HCSnapshot.validateRationsV4(w[14],days*2);
   must(Array.isArray(rows)&&rows.length<=4000);const pantry=[],seen=new Set();
   for(const r of rows){row(r,11);const [identity,n,k,required,available,u,d,have,flags,wireMissing,detail]=r;const name=at(names,n),kind=at(kinds,k),unit=at(units,u),dimension=at(dims,d);integer(flags,8);let id;if(identity===0){const key=derivedKey(name,kind,dimension);must(key!==null);id=await hash(key);}else{row(identity,2);const [t,v]=identity;integer(t,2);if(t===0)must(text(v,2000,false,true));id=t===0?await hash(v):longHash(v);}must(!seen.has(id));seen.add(id);if(wireMissing===0)must(required!==null);const missing=wireMissing===0?required:wireMissing;must([required,available,missing].every(qty)&&(have===null||typeof have==='boolean')&&text(detail,4000,true));const review_required=!!(flags&4);
    if(kind==='QUANTIFIED')must(required!==null&&have===null&&(available!==null||review_required));else must(required===null&&available===null&&missing===null);if(review_required)must(missing===null&&available===null);
