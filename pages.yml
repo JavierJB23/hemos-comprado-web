@@ -1,0 +1,90 @@
+name: Publicar Hemos Comprado
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar en la PWA instalada (solo tras validar y autorizar)"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Archivar fuente móvil completa y SHA-256
+        run: |
+          git archive --format=zip -o "$RUNNER_TEMP/HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE.zip" HEAD
+          cd "$RUNNER_TEMP"
+          sha256sum HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE.zip > HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE.sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE
+          path: |
+            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE.zip
+            ${{ runner.temp }}/HEMOS_COMIDO_MOVIL_BLOCK13_FIX01_FULL_SOURCE.sha256.txt
+          if-no-files-found: error
+      - uses: actions/configure-pages@v5
+      - name: Preparar únicamente recursos estáticos públicos
+        run: |
+          mkdir -p site
+          cp index.html app.js qr_protocol.js snapshot_protocol.js compact_protocol.js snapshot_ui.js snapshot_transport.js snapshot.css style.css sw.js manifest.webmanifest icon-*.png OFL-NunitoSans.txt site/
+          npm pack jsqr@1.4.0 --ignore-scripts --pack-destination /tmp
+          tar -xOf /tmp/jsqr-1.4.0.tgz package/dist/jsQR.js > site/jsQR.js
+          tar -xOf /tmp/jsqr-1.4.0.tgz package/LICENSE > site/LICENSE-jsQR.txt
+          test -s site/jsQR.js && test -s site/LICENSE-jsQR.txt
+          test -s site/compact_protocol.js
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/googlefonts/NunitoSans/058bd7a2f33d6ad5ef1df985b3db403622016a8c/fonts/variable/NunitoSans%5BYTLC%2Copsz%2Cwdth%2Cwght%5D.ttf' -o site/NunitoSans-Variable.ttf
+          test "$(wc -c < site/NunitoSans-Variable.ttf)" -gt 500000
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Validar modelo JavaScript
+        run: |
+          node --check qr_protocol.js
+          node tests/test_qr.mjs
+          node --check app.js
+          node --check sw.js
+          node tests/test_model.mjs
+          node tests/test_worker.mjs
+          node --check snapshot_protocol.js
+          node --check snapshot_ui.js
+          node tests/test_snapshot.mjs
+          node --check snapshot_transport.js
+          node tests/test_snapshot_transport.mjs
+          node --check compact_protocol.js
+          node tests/test_compact.mjs
+          node tests/test_block12.mjs
+          node tests/test_block13.mjs
+          node tests/test_block13_fix01.mjs
+          python -m json.tool manifest.webmanifest > /dev/null
+      - name: Validar reapertura offline en navegador de escritorio
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python tests/test_browser.py site
+          python tests/test_snapshot_browser.py site
+          python tests/test_snapshot_transport_browser.py site
+          python tests/test_compact_browser.py site
+          python tests/test_fix03_browser.py site
+          python tests/test_block12_browser.py site
+          python tests/test_block13_browser.py site
+          python tests/test_block13_fix01_browser.py site
+      - uses: actions/upload-pages-artifact@v4
+        if: ${{ inputs.publish }}
+        with:
+          path: site
+      - name: Deploy
+        if: ${{ inputs.publish }}
+        id: deployment
+        uses: actions/deploy-pages@v4
